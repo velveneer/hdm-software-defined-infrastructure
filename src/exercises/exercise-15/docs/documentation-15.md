@@ -9,9 +9,11 @@ In this exercise, you extend a Terraform configuration with an attached volume, 
 !!! note
     Unlike previous exercises, most of the partitioning and mounting steps are **manual** and not automated in Terraform. This is intentional to give hands-on experience with Linux storage management.
 
+## Solution
+
 ### Prerequisits
 
-Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [14 Solving Known Host Quirk](../../exercise-13/docs/documentation-14.md).
+Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [14 Solving Known Host Quirk](../../exercise-14/docs/documentation-14.md).
 
 ### Add an additional volume using Terraform
 
@@ -66,7 +68,7 @@ df -h
 !!! Info
     If the volume does not show up, add this to `userData.yml`:
 
-    ```yaml
+    ```
     - udevadm trigger -c add -s block -p ID_VENDOR=HC --verbose -p ID_MODEL=Volume
     ```
 
@@ -227,7 +229,7 @@ df -h
 ```
 
 !!! success
-Both partitions are now mounted automatically on boot and ready for use.
+    Both partitions are now mounted automatically on boot and ready for use.
 
 !!! Warning
     - When automount is true you may still require a reboot.

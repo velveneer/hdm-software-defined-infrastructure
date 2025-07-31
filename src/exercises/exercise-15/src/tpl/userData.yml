@@ -53,6 +53,8 @@ runcmd:
   - systemctl start plocate-updatedb.timer
   - updatedb
 
+  - udevadm trigger -c add -s block -p ID_VENDOR=HC --verbose -p ID_MODEL=Volume
+
 ssh_keys:
   ed25519_private: |
     ${host_ed25519_private}
