@@ -23,7 +23,7 @@ When you need temporary access to an internal service (like a web server running
 
 ### Server Setup
 
-1. Deploy a server with the same configuration as in `Exercise 3`
+1. Deploy a server with the same configuration as in [03 Server Security Improvement](../../exercise-03/docs/documentation-03.md)
 
 2. Install and start Nginx:
 

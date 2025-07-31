@@ -22,7 +22,7 @@ X11 forwarding allows you to run a graphical application on a remote host but di
 
 ### Server Setup
 
-1. Deploy a server with the same configuration as in `Exercise 3`
+1. Deploy a server with the same configuration as in [03 Server Security Improvement](../../exercise-03/docs/documentation-03.md)
 
 2. Install and start Nginx on the server:
 
