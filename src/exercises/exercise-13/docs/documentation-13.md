@@ -17,7 +17,7 @@ In this exercise, Terraform’s `user_data` parameter is used to provide a `clou
 
 ### Prerequisits
 
-Create a `main.tf`, `variables.tf`, `prividers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
+Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-12.md).
 
 ### Creating Cloud-Init Configuration
 

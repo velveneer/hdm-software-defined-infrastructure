@@ -67,14 +67,12 @@ required_providers {
 required_version = ">= 0.13"
 }
 
-provider "hcloud" {
-token = "your_api_token_goes_here"
-}
-
 resource "hcloud_server" "helloServer" {
-name        = "hello"
-image       = "debian-12"
-server_type = "cx22"
+  name         = "hello"
+  image        =  "debian-12"
+  server_type  =  "cx22"   
+  firewall_ids = [hcloud_firewall.sshFw.id]
+  ssh_keys = [hcloud_ssh_key.loginUser.id]
 }
 ```
 
@@ -151,7 +149,7 @@ resource "hcloud_ssh_key" "loginUser" {
 }
 ```
 
-3. Add a firewall allowing SSH in `main.tf`:
+3. Create `networks.tf` containing:
 
 ```terraform
 resource "hcloud_firewall" "sshFw" {
