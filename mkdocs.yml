@@ -1,0 +1,49 @@
+site_name: SDI-Documentation-jr125
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - yaml
+    - rust
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+
+plugins:
+  - search
+  - awesome-pages
+
+docs_dir: src
+
+nav:
+  - Home: index.md
+  - Hetzner Cloud Setup: cloud-setup/docs/setup.md
+  - 01 First Server: exercises/exercise-01/docs/documentation-01.md
+  - 02 Server Re-Creation: exercises/exercise-02/docs/documentation-02.md
+  - 03 Server Security Improvement: exercises/exercise-03/docs/documentation-03.md
+  - 04 SSH-Agent: exercises/exercise-04/docs/documentation-04.md
+  - 05 GitLab SSH Access: exercises/exercise-05/docs/documentation-05.md
+  - 06 SSH Host Hopping: exercises/exercise-06/docs/documentation-06.md
+  - 07 SSH Port Forwarding: exercises/exercise-07/docs/documentation-07.md
+  - 08 SSH X11 Forwarding: exercises/exercise-08/docs/documentation-08.md
+  - 09 Enabling Index Based File Search: exercises/exercise-09/docs/documentation-09.md
+  - 10 Using The tail -f Command: exercises/exercise-10/docs/documentation-10.md
+  - Exercise 11: exercises/exercise-11/docs/documentation-11.md
+  - Exercise 12: exercises/exercise-12/docs/documentation-12.md
+  - Exercise 13: exercises/exercise-13/docs/documentation-13.md
+  - Exercise 14: exercises/exercise-14/docs/documentation-14.md
+  - Exercise 15: exercises/exercise-15/docs/documentation-15.md
+  - Exercise 16: exercises/exercise-16/docs/documentation-16.md
+  - Exercise 17: exercises/exercise-17/docs/documentation-17.md
+  - Exercise 18: exercises/exercise-18/docs/documentation-18.md
+  - Exercise 19: exercises/exercise-19/docs/documentation-19.md
+  - Exercise 20: exercises/exercise-20/docs/documentation-20.md
+  - Exercise 21: exercises/exercise-21/docs/documentation-21.md
+  - Exercise 22: exercises/exercise-22/docs/documentation-22.md
+  - Exercise 23: exercises/exercise-23/docs/documentation-23.md
+  - Exercise 24: exercises/exercise-24/docs/documentation-24.md
+  - Exercise 25: exercises/exercise-25/docs/documentation-25.md
+  - Exercise 26: exercises/exercise-26/docs/documentation-26.md
