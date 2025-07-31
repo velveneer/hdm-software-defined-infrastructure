@@ -10,7 +10,7 @@ It includes:
 The purpose of this repository is to provide a reproducible learning environment and an easily navigable documentation platform.
 `The MkDocs documentation for this repository is hosted under :
 
-[GitHub hosted documentation](https://velveneer.github.io/SDI-Final/)
+[GitLab hosted documentation](https://sdi-documentation-g11-jr125-153490.pages.mi.hdm-stuttgart.de/)
 
 If you want to run it locally on your machine follow the instructions down below.
 
