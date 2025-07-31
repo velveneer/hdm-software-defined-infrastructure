@@ -12,8 +12,7 @@ For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-bas
 - Adding Terraform outputs to display server-specific data (IP address, datacenter)
 
 !!! Note
-    Hetzner sends an email containing login credentials (IP + root password) if no SSH key is provided when creating a server.  
-    This is a fallback security measure. Using SSH keys avoids password-based login entirely and is the recommended best practice.
+    Hetzner sends an email containing login credentials (IP + root password) if no SSH key is provided when creating a server. This is a fallback security measure. Using SSH keys avoids password-based login entirely and is the recommended best practice.
 
 
 ## Related Links
