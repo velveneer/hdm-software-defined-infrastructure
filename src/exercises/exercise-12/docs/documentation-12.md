@@ -16,7 +16,7 @@ In this exercise, you use **Terraform** to provision a Hetzner Cloud server and 
 
 ### Prerequisits
 
-Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
+Create a `main.tf`, `outputs.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
 
 ### Preparing the user_data script
 
@@ -88,12 +88,12 @@ resource "hcloud_firewall" "ssh" {
 1. Add the server resource in `main.tf`:
 
 ```terraform
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
-  image        =  "debian-12"
-  server_type  =  "cx22"   
+resource "hcloud_server" "web" {
+  name         = "web"
+  image        = "debian-12"
+  server_type  = "cx22"
   firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser.id]
   user_data    = file("myinit.sh")
 }
 ```

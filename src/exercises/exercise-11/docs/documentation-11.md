@@ -14,37 +14,6 @@ For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-bas
 !!! Note
     Hetzner sends an email containing login credentials (IP + root password) if no SSH key is provided when creating a server. This is a fallback security measure. Using SSH keys avoids password-based login entirely and is the recommended best practice.
 
-
-## Related Links
-
-[Debian Introduction](https://wiki.debian.org/PackageManagement)
-
-[Debian References](https://www.debian.org/doc/manuals/debian-reference/ch02.en.html)
-
-[dpkg commands](http://www.tecmint.com/dpkg-command-examples)
-
-[PPA for Ubuntu](https://itsfoss.com/ppa-guide)
-
-[Terraform Introduction](https://developer.hashicorp.com/terraform/intro)
-
-[Terraform Reasons](https://developer.hashicorp.com/terraform/intro#why-terraform)
-
-[Terraform Installation](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
-
-[Terraform CLI Docs](https://developer.hashicorp.com/terraform/cli)
-
-[Managing Terraform Secrets](https://www.gruntwork.io/blog/a-comprehensive-guide-to-managing-secrets-in-your-terraform-code)
-
-[VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing)
-
-[Terraform Hetzner Docs](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs)
-
-[Terraform Outputs](https://developer.hashicorp.com/terraform/language/values/outputs)
-
-[VCS](https://en.wikipedia.org/wiki/Version_control)
-
-[Terraform Variable](https://developer.hashicorp.com/terraform/language/values/variables)
-
 ## Solution 
 
 ### Minimal Terraform Setup
@@ -58,12 +27,12 @@ mkdir terraform-hello && cd terraform-hello
 2. Create `main.tf` containing:
 
 ```
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
-  image        =  "debian-12"
-  server_type  =  "cx22"   
+resource "hcloud_server" "web" {
+  name         = "web"
+  image        = "debian-12"
+  server_type  = "cx22"
   firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser.id]
 }
 ```
 
@@ -169,12 +138,12 @@ resource "hcloud_firewall" "sshFw" {
 4. Attach firewall and SSH key to server in `main.tf`:
 
 ```terraform
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
-  image        =  "debian-12"
-  server_type  =  "cx22"   
+resource "hcloud_server" "web" {
+  name         = "web"
+  image        = "debian-12"
+  server_type  = "cx22"
   firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser.id]
 }
 ```
 
@@ -198,13 +167,13 @@ ssh root@<your-server_ip>
 1. Create `outputs.tf`:
 
 ```terraform
-output "hello_ip_addr" {
-  value       = hcloud_server.helloServer.ipv4_address
+output "web_ip_addr" {
+  value       = hcloud_server.web.ipv4_address
   description = "The server's IPv4 address"
 }
 
-output "hello_datacenter" {
-  value       = hcloud_server.helloServer.datacenter
+output "web_datacenter" {
+  value       = hcloud_server.web.datacenter
   description = "The server's datacenter"
 }
 ```
@@ -226,3 +195,33 @@ terraform output
 
 !!! Info
     Outputs make it easier to integrate with scripts and documentation.
+
+## Related Links
+
+[Debian Introduction](https://wiki.debian.org/PackageManagement)
+
+[Debian References](https://www.debian.org/doc/manuals/debian-reference/ch02.en.html)
+
+[dpkg commands](http://www.tecmint.com/dpkg-command-examples)
+
+[PPA for Ubuntu](https://itsfoss.com/ppa-guide)
+
+[Terraform Introduction](https://developer.hashicorp.com/terraform/intro)
+
+[Terraform Reasons](https://developer.hashicorp.com/terraform/intro#why-terraform)
+
+[Terraform Installation](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
+
+[Terraform CLI Docs](https://developer.hashicorp.com/terraform/cli)
+
+[Managing Terraform Secrets](https://www.gruntwork.io/blog/a-comprehensive-guide-to-managing-secrets-in-your-terraform-code)
+
+[VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing)
+
+[Terraform Hetzner Docs](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs)
+
+[Terraform Outputs](https://developer.hashicorp.com/terraform/language/values/outputs)
+
+[VCS](https://en.wikipedia.org/wiki/Version_control)
+
+[Terraform Variable](https://developer.hashicorp.com/terraform/language/values/variables)

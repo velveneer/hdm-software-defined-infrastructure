@@ -24,7 +24,7 @@ The solution is to generate a **deterministic `known_hosts` file** containing th
 
 ### Prerequisits
 
-Create a `main.tf`, `/tpl/userData.yaml` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [13 Working On Cloud Init](../../exercise-13/docs/documentation-13.md).
+Create a `main.tf`, `outputs.tf`, `/tpl/userData.yaml` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [13 Working On Cloud Init](../../exercise-13/docs/documentation-13.md).
 
 ### SSH Key for Server
 

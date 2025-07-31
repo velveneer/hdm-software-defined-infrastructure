@@ -47,11 +47,11 @@ resource "local_file" "scp_script" {
 }
 
 # Create a server
-resource "hcloud_server" "helloServer" {
-  name         = "hello"
-  image        =  "debian-12"
-  server_type  =  "cx22"   
+resource "hcloud_server" "web" {
+  name         = "web"
+  image        = "debian-12"
+  server_type  = "cx22"
   firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser.id]
   user_data    = local_file.user_data.content
 }
