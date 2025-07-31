@@ -17,7 +17,7 @@ In this exercise, Terraform’s `user_data` parameter is used to provide a `clou
 
 ### Prerequisits
 
-Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [12 Automatic Nginx Installation](../../exercise-11/docs/documentation-12.md).
+Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [12 Automatic Nginx Installation](../../exercise-12/docs/documentation-12.md).
 
 ### Creating Cloud-Init Configuration
 
