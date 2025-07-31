@@ -55,18 +55,9 @@ For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-bas
 mkdir terraform-hello && cd terraform-hello
 ```
 
-2. Create `main.tf`:
+2. Create `main.tf` containing:
 
 ```
-terraform {
-required_providers {
-    hcloud = {
-    source = "hetznercloud/hcloud"
-    }
-}
-required_version = ">= 0.13"
-}
-
 resource "hcloud_server" "helloServer" {
   name         = "hello"
   image        =  "debian-12"
@@ -118,6 +109,15 @@ variable "loginUser_name" {
 4. Create `providers.tf` containing:
 
 ```terraform
+terraform {
+  required_providers {
+    hcloud = {
+      source = "hetznercloud/hcloud"
+    }
+  }
+  required_version = ">= 0.13"
+}
+
 provider "hcloud" {
   token = var.api_token_hetzner
 }

@@ -17,7 +17,7 @@ In this exercise, Terraform’s `user_data` parameter is used to provide a `clou
 
 ### Prerequisits
 
-Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-12.md).
+Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [12 Automatic Nginx Installation](../../exercise-11/docs/documentation-12.md).
 
 ### Creating Cloud-Init Configuration
 
@@ -104,11 +104,7 @@ cloud-init schema --config-file tpl/userData.yml
 
 ```terraform
 resource "local_file" "user_data" {
-  content = templatefile("tpl/userData.yml", {
-    host_ed25519_private = indent(4, tls_private_key.host.private_key_openssh)
-    host_ed25519_public  = tls_private_key.host.public_key_openssh
-    devopsSSHPublicKey   = hcloud_ssh_key.loginUser.public_key
-  })
+  content  = templatefile("tpl/userData.yml", {})
   filename = "gen/userData.yml"
 }
 ```
@@ -169,11 +165,17 @@ hostname
 sudo fail2ban-client status sshd
 ```
 
-4. Check file index:
+!!! Info
+  fail2ban protects your server from SSH login attemps
+
+1. Check file index:
    
 ```bash
 locate ssh_host
 ```
+
+!!! Warning
+  Not updating packages can lead to security vulnerabilities.
 
 !!! success
     After these steps, you have a fully automated and secure server deployment including package updates, Nginx, fail2ban, and plocate.

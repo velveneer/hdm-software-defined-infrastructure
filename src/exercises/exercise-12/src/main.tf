@@ -1,12 +1,3 @@
-# Define Hetzner cloud provider
-terraform {
-  required_providers {
-    hcloud = {
-      source = "hetznercloud/hcloud"
-    }
-  }
-  required_version = ">= 0.13"
-}
 
 # Add SSH Public Key
 resource "hcloud_ssh_key" "loginUser" {

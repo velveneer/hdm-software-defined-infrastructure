@@ -14,7 +14,7 @@ In this exercise, you use **Terraform** to provision a Hetzner Cloud server and 
 
 ## Solution 
 
-### Prereuisits
+### Prerequisits
 
 Create a `main.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
 
