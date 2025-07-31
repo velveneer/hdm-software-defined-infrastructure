@@ -20,7 +20,7 @@ override.tf.json
 *.tfvars
 
 # Exclude sensitive key file
-providertoken.key
+secrets.auto.tfvars
 
 # Local editor files
 *.swp

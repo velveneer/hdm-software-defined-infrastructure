@@ -14,9 +14,13 @@ In this exercise, you use **Terraform** to provision a Hetzner Cloud server and 
 
 ## Solution 
 
+### Prereuisits
+
+Create a `main.tf`, `variables.tf`, `prividers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
+
 ### Preparing the user_data script
 
-1. Create a file `init.sh` with the following content:
+1. Create a file `myinit.sh` with the following content:
    
 ```bash
 #!/bin/bash
@@ -52,27 +56,27 @@ systemctl enable nginx
 
 !!! note
     - `set -e` ensures that the script stops if any command fails.
-    - If you want to test this before running Terraform, you can manually copy the script to an existing VM and run `sudo bash init.sh`.
+    - If you want to test this before running Terraform, you can manually copy the script to an existing VM and run `sudo bash myinit.sh`.
 
 ### Allow HTTP traffic in the firewall
 
-1. Modify (or create) a firewall resource in your `config.tf`:
+1. Modify (or create) a firewall resource in your `main.tf`:
 
 ```terraform
-resource "hcloud_firewall" "web" {
-    name = "allow-ssh-http"
-    rule {
+resource "hcloud_firewall" "ssh" {
+  name = "allow-ssh"
+  rule {
     direction   = "in"
     protocol    = "tcp"
     port        = "22"
     source_ips  = ["0.0.0.0/0"]
-    }
-    rule {
-    direction   = "in"
-    protocol    = "tcp"
-    port        = "80"
-    source_ips  = ["0.0.0.0/0"]
-    }
+  }
+  rule {
+    direction = "in"
+    protocol  = "tcp"
+    port      = "80"
+    source_ips = ["0.0.0.0/0"]
+  }
 }
 ```
 
@@ -81,16 +85,16 @@ resource "hcloud_firewall" "web" {
 
 ### Configure Terraform to use the script
 
-1. Add the server resource in `config.tf`:
+1. Add the server resource in `main.tf`:
 
 ```terraform
-resource "hcloud_server" "nginxServer" {
-    name         = "your-server"
-    image        = "debian-12"
-    server_type  = "cx22"
-    ssh_keys     = [hcloud_ssh_key.main.id]
-    firewall_ids = [hcloud_firewall.web.id]
-    user_data    = file("init.sh")
+resource "hcloud_server" "helloServer" {
+  name         = "hello"
+  image        =  "debian-12"
+  server_type  =  "cx22"   
+  firewall_ids = [hcloud_firewall.sshFw.id]
+  ssh_keys = [hcloud_ssh_key.loginUser.id]
+  user_data    = file("myinit.sh")
 }
 ```
 

@@ -95,26 +95,40 @@ terraform apply
 
 ### Secure API Tokens
 
-1. Create `providertoken.key` containing:
+1. Create `secrets.auto.tfvars` containing:
 
+```terraform
+api_token_hetzner = "hetzner_api_token"
+
+loginUser_name = "your_email"
 ```
-provider "hcloud" {
-token = file("./providertoken.key")
+
+3. Create `variables.tf` containing:
+
+```terraform
+variable "api_token_hetzner" {
+  type = string
+  sensitive = true
+}
+
+variable "loginUser_name" {
+  type = string
+  sensitive = true
 }
 ```
 
-2. Update `main.tf`:
+4. Create `providers.tf` containing:
 
-```
+```terraform
 provider "hcloud" {
-token = file("../providertoken.key")
+  token = var.api_token_hetzner
 }
 ```
 
-3. Add `providertoken.key` to `.gitignore`:
+3. Add `secrets.auto.tfvars` to `.gitignore`:
 
 ```bash
-echo "providertoken.key" >> .gitignore
+echo "secrets.auto.tfvars" >> .gitignore
 ```
 
 !!! Warning 
@@ -130,24 +144,24 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 2. Add SSH key resource in `main.tf`:
 
-```
+```terraform
 resource "hcloud_ssh_key" "loginUser" {
-name       = "my-ssh-key"
-public_key = file("~/.ssh/id_ed25519.pub")
+  name = var.loginUser_name
+  public_key = file("~/.ssh/id_ed25519.pub")
 }
 ```
 
 3. Add a firewall allowing SSH in `main.tf`:
 
-```
+```terraform
 resource "hcloud_firewall" "sshFw" {
-name = "ssh-firewall"
-rule {
-    direction   = "in"
-    protocol    = "tcp"
-    port        = "22"
-    source_ips  = ["0.0.0.0/0", "::/0"]
-}
+  name = "ssh-firewall"
+  rule {
+    direction = "in"
+    protocol  = "tcp"
+    port      = "22"
+    source_ips = ["0.0.0.0/0", "::/0"]
+  }
 }
 ```
 
@@ -156,13 +170,13 @@ rule {
 
 4. Attach firewall and SSH key to server in `main.tf`:
 
-```
+```terraform
 resource "hcloud_server" "helloServer" {
-name         = "hello"
-image        = "debian-12"
-server_type  = "cx22"
-ssh_keys     = [hcloud_ssh_key.loginUser.id]
-firewall_ids = [hcloud_firewall.sshFw.id]
+  name         = "hello"
+  image        =  "debian-12"
+  server_type  =  "cx22"   
+  firewall_ids = [hcloud_firewall.sshFw.id]
+  ssh_keys = [hcloud_ssh_key.loginUser.id]
 }
 ```
 
@@ -185,15 +199,15 @@ ssh root@<your-server_ip>
 
 1. Create `outputs.tf`:
 
-```
-output "hello_datacenter" {
-value       = hcloud_server.helloServer.datacenter
-description = "Server's datacenter location"
+```terraform
+output "hello_ip_addr" {
+  value       = hcloud_server.helloServer.ipv4_address
+  description = "The server's IPv4 address"
 }
 
-output "hello_ip_addr" {
-value       = hcloud_server.helloServer.ipv4_address
-description = "Server's IPv4 address"
+output "hello_datacenter" {
+  value       = hcloud_server.helloServer.datacenter
+  description = "The server's datacenter"
 }
 ```
 

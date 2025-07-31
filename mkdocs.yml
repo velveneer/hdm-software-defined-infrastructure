@@ -36,7 +36,7 @@ nav:
   - 10 Using The tail -f Command: exercises/exercise-10/docs/documentation-10.md
   - 11 Incrementally Creating A Base System: exercises/exercise-11/docs/documentation-11.md
   - 12 Automatic Nginx Installation: exercises/exercise-12/docs/documentation-12.md
-  - Exercise 13: exercises/exercise-13/docs/documentation-13.md
+  - 13 Working On Cloud Init: exercises/exercise-13/docs/documentation-13.md
   - Exercise 14: exercises/exercise-14/docs/documentation-14.md
   - Exercise 15: exercises/exercise-15/docs/documentation-15.md
   - Exercise 16: exercises/exercise-16/docs/documentation-16.md
