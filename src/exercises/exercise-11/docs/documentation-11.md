@@ -51,8 +51,10 @@ For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-bas
 ### Minimal Terraform Setup
 
 1. Create a new project directory:
-   ```bash
-   mkdir terraform-hello && cd terraform-hello
+   
+```bash
+mkdir terraform-hello && cd terraform-hello
+```
 
 2. Create `main.tf`:
 
