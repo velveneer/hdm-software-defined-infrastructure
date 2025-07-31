@@ -21,6 +21,7 @@ resource "local_file" "user_data" {
   })
   filename = "gen/userData.yml"
 }
+
 # Genereate known_hosts file
 resource "local_file" "known_hosts" {
   content         = "${hcloud_server.web.ipv4_address} ${tls_private_key.host.public_key_openssh}"

@@ -34,6 +34,7 @@ resource "hcloud_volume" "volume01" {
     format    = "xfs"
     automount = false
 }
+```
 
 2. Add volume attachment to `volumes.tf`:
 ```terraform
