@@ -64,6 +64,7 @@ terraform {
 
 ```terraform
 resource "tls_private_key" "private_key" {
+  count     = var.server_count
   algorithm = "RSA"
 }
 ```
@@ -75,7 +76,8 @@ resource "tls_private_key" "private_key" {
 
 ```terraform
 resource "acme_registration" "reg" {
-  account_key_pem = tls_private_key.private_key.private_key_pem
+  count     = var.server_count
+  account_key_pem = tls_private_key.host[count.index].private_key_pem
   email_address   = "jr125@hdm-stuttgart.de"
 }
 ```
@@ -83,13 +85,90 @@ resource "acme_registration" "reg" {
 !!! warning
   Use a valid email address. Let's Encrypt uses it for expiry and security notifications.
 
+### Add Count
+
+1. Inside server key wrapper:
+
+```terraform
+resource "local_file" "server_private_key" {
+  count           = var.server_count
+  content         = tls_private_key.host[count.index].private_key_pem
+  filename        = "gen/host_private_key_${count.index}.pem"
+  file_permission = "600"
+}
+
+resource "local_file" "server_public_key" {
+  count           = var.server_count
+  content         = tls_private_key.host[count.index].public_key_openssh
+  filename        = "gen/host_public_key_${count.index}.pub"
+  file_permission = "644"
+}
+```
+
+2. Update the loginUser:
+
+```terraform
+resource "hcloud_ssh_key" "loginUser" {
+  count      = var.server_count
+  name       = "${var.loginUser_name}-${count.index}"
+  public_key = tls_private_key.host[count.index].public_key_openssh
+}
+```
+
+3. Cloud-init generator:
+
+```terraform
+resource "local_file" "user_data" {
+  count = var.server_count
+  content = templatefile("tpl/userData.yml", {
+    host_ed25519_private = local_file.server_private_key[count.index].content
+    host_ed25519_public  = local_file.server_public_key[count.index].content
+    devopsSSHPublicKey   = hcloud_ssh_key.loginUser[count.index].public_key
+    volume_name          = hcloud_volume.volume[count.index].name
+    volume_id            = hcloud_volume.volume[count.index].id
+  })
+  filename = "gen/userData_${count.index}.yml"
+}
+```
+
+4. Hcloud server setup:
+   
+```terraform
+resource "hcloud_server" "web" {
+  count        = var.server_count
+  name         = local.servers[count.index]
+  image        = "debian-12"
+  server_type  = "cx22"
+  firewall_ids = [hcloud_firewall.sshFw.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser[count.index].id]
+  user_data    = local_file.user_data[count.index].content
+}
+```
+
+5. Module setup:
+   
+```terraform
+module "createSshKnownHosts" {
+  count        = var.server_count
+  source              = "../Module/SshKnownHosts"
+  loginName           = hcloud_ssh_key.loginUser[count.index].name
+  dnsZone             = var.dns_zone
+  serverName          = var.server_name 
+  server_count         = var.server_count 
+  server_base_name      = var.server_base_name 
+  host_public_keys   = [for key in tls_private_key.host : key.public_key_openssh]
+  servers             = local.servers
+}
+```
+
 ### Configure the Certificate
 
 1. Request a wildcard certificate with the ACME certificate resource:
 
 ```terraform
 resource "acme_certificate" "certificate" {
-  account_key_pem = acme_registration.reg.account_key_pem
+  count     = var.server_count
+  account_key_pem = acme_registration.reg[count.index].account_key_pem
   common_name     = "*.g11.sdi.hdm-stuttgart.cloud"
 
   dns_challenge {
@@ -115,16 +194,18 @@ resource "acme_certificate" "certificate" {
   Re-run terraform apply after fixing DNS issues.
 
 
-1. Save the certificate and the private key locally:
+2. Save the certificate and the private key locally:
 
 ```terraform
 resource "local_file" "private_key" {
-  content  = acme_certificate.certificate.private_key_pem
+  count     = var.server_count
+  content  = acme_certificate.certificate[count.index].private_key_pem
   filename = "${path.module}/gen/private.pem"
 }
 
 resource "local_file" "certificate" {
-  content  = acme_certificate.certificate.certificate_pem
+  count     = var.server_count
+  content  = acme_certificate.certificate[count.index].certificate_pem
   filename = "${path.module}/gen/certificate.pem"
 }
 ```
