@@ -22,7 +22,7 @@ You should be able to successully execute every source code from exercise 10 - e
 
 1. Terraform is installed on your machine 
 2. You have generated and stored a public and private key with the ED25519 algorithm to your `~/.ssh` directory.
-3. You have registered a Hetzner Account. [Hetzner Cloud Setup](./src/cloud-setup/docs/setup.md)
+3. You have registered a Hetzner Account. [Hetzner Cloud Setup](./cloud-setup/docs/setup.md)
 
 The purpose of this repository is to provide a reproducible learning environment and an easily navigable documentation platform.
 `The MkDocs documentation for this repository is hosted under :
