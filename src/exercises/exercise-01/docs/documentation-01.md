@@ -29,12 +29,12 @@ This exercise teaches how to:
 
 2. Add inbound rules for:
 
-- `Port 22`: required for secure shell access
+    - `Port 22`: required for secure shell access
 
-- `ICMP`: allows ping for connectivity testing
+    - `ICMP`: allows ping for connectivity testing
 
-    !!! Warning
-        Leave the two inbound rules port 22 and ICMP untouched. Removing port 22 access will lock you out of your server.
+        !!! Warning
+            Leave the two inbound rules port 22 and ICMP untouched. Removing port 22 access will lock you out of your server.
 
 3. Name the firewall (e.g., basicFirewallG11)
 
@@ -47,6 +47,7 @@ This exercise teaches how to:
 1. Go to Create Server in the console.
 
 2. Choose:
+   
    - `Image`: Debian 12 (default)
    - `Type`: choose the cheapest available one
 
