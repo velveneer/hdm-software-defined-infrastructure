@@ -48,9 +48,9 @@ This exercise teaches how to:
 
 2. Choose:
    
-   - `Image`: Debian 12 (default)
-  
-   - `Type`: choose the cheapest available one
+    - `Image`: Debian 12 (default)
+
+    - `Type`: choose the cheapest available one
 
 3. Add the created firewall 
 
@@ -80,7 +80,6 @@ This exercise teaches how to:
     ED25519 key fingerprint is SHA256:vpV7B+l9RLQ+SwTMqtkk7YbICBhyhi2OP780+WVEFMY.
     This key is not known by any other names.
     Are you sure you want to continue connecting (yes/no/[fingerprint])?
-
     ```
 
 3. Answer `yes` in the console to trust the server
@@ -98,7 +97,6 @@ This exercise teaches how to:
     Current password:
     New password:
     Retype new password:
-
     ```
 
 ### Accessing Server via Hetzner Console
