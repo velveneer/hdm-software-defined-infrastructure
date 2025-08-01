@@ -19,7 +19,7 @@ This avoids a **cyclic dependency** (`server -> volume -> server`) and ensures C
 
 ### Prerequisits
 
-Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [15 Partitions And Mounting](../../exercise-15/docs/documentation-15.md).
+Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `network.tf`,`providers.tf` and `secrets.auto.tfvars` like in [15 Partitions And Mounting](../../exercise-15/docs/documentation-15.md).
 
 ### Edit Volume
 

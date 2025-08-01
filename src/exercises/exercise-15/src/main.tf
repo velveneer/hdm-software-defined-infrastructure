@@ -20,6 +20,16 @@ resource "local_file" "user_data" {
   filename = "gen/userData.yml"
 }
 
+# Create a server
+resource "hcloud_server" "web" {
+  name         = "web"
+  image        = "debian-12"
+  server_type  = "cx22"
+  firewall_ids = [hcloud_firewall.sshFw.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser.id]
+  user_data    = local_file.user_data.content
+}
+
 # Genereate known_hosts file
 resource "local_file" "known_hosts" {
   content         = "${hcloud_server.web.ipv4_address} ${tls_private_key.host.public_key_openssh}"
@@ -44,14 +54,4 @@ resource "local_file" "scp_script" {
   filename        = "${path.module}/bin/scp"
   file_permission = "755"
   depends_on      = [local_file.known_hosts]
-}
-
-# Create a server
-resource "hcloud_server" "web" {
-  name         = "web"
-  image        = "debian-12"
-  server_type  = "cx22"
-  firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys     = [hcloud_ssh_key.loginUser.id]
-  user_data    = local_file.user_data.content
 }

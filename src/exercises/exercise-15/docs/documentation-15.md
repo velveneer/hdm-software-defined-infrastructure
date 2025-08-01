@@ -13,7 +13,7 @@ In this exercise, you extend a Terraform configuration with an attached volume, 
 
 ### Prerequisits
 
-Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [14 Solving Known Host Quirk](../../exercise-14/docs/documentation-14.md).
+Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `network.tf`,`providers.tf` and `secrets.auto.tfvars` like in [14 Solving Known Host Quirk](../../exercise-14/docs/documentation-14.md).
 
 ### Add an additional volume using Terraform
 
@@ -22,7 +22,6 @@ Create a `main.tf`, `outputs.tf`, `/tpl/*` `variables.tf`, `networks.tf`,`provid
 resource "hcloud_volume" "volume01" {
   name      = "volume1"
   size      = 10
-  location = "hel1"
   server_id = hcloud_server.web.id
   automount = true
   format    = "xfs"

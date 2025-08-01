@@ -18,7 +18,7 @@ users:
     sudo: ALL=(ALL) NOPASSWD:ALL
     ssh_authorized_keys:
       - ${devopsSSHPublicKey}
-      - ${host_ed25519_public}
+      - ${host_ed25519_private}
 
 packages:
 
@@ -56,4 +56,3 @@ runcmd:
 ssh_keys:
   ed25519_private: |
     ${host_ed25519_private}
-  ed25519_public: ${host_ed25519_public}

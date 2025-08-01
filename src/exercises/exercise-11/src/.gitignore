@@ -29,3 +29,10 @@ secrets.auto.tfvars
 .DS_Store
 .idea/
 .vscode/
+
+
+
+.terraform/
+bin/
+gen/
+.terraform.lock.hcl

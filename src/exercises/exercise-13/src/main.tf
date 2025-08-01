@@ -1,13 +1,20 @@
+# Create Server SSH Key Pair
+resource "tls_private_key" "host" {
+  algorithm = "ED25519"
+}
 
-# Add SSH Public Key
+# Add local SSH Public Key
 resource "hcloud_ssh_key" "loginUser" {
   name       = var.loginUser_name
   public_key = file("~/.ssh/id_ed25519.pub")
 }
 
-# Generate userData.yml
+# Add SSH key to userData.yml
 resource "local_file" "user_data" {
-  content  = templatefile("tpl/userData.yml", {})
+  content = templatefile("tpl/userData.yml", {
+    host_ed25519_private = indent(4, tls_private_key.host.private_key_openssh)
+    devopsSSHPublicKey   = hcloud_ssh_key.loginUser.public_key
+  })
   filename = "gen/userData.yml"
 }
 

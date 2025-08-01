@@ -17,7 +17,7 @@ In this exercise, Terraform’s `user_data` parameter is used to provide a `clou
 
 ### Prerequisits
 
-Create a `main.tf`, `outputs.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [12 Automatic Nginx Installation](../../exercise-12/docs/documentation-12.md).
+Create a `main.tf`, `outputs.tf`, `variables.tf`, `network.tf`,`providers.tf` and `secrets.auto.tfvars` like in [12 Automatic Nginx Installation](../../exercise-12/docs/documentation-12.md).
 
 ### Creating Cloud-Init Configuration
 
@@ -88,8 +88,6 @@ runcmd:
 ssh_keys:
   ed25519_private: |
     ${host_ed25519_private}
-  ed25519_public: ${host_ed25519_public}
-
 ```
 
 3. Validate YAML syntax:
@@ -104,7 +102,10 @@ cloud-init schema --config-file tpl/userData.yml
 
 ```terraform
 resource "local_file" "user_data" {
-  content  = templatefile("tpl/userData.yml", {})
+  content = templatefile("tpl/userData.yml", {
+    host_ed25519_private = indent(4, tls_private_key.host.private_key_openssh)
+    devopsSSHPublicKey   = hcloud_ssh_key.loginUser.public_key
+  })
   filename = "gen/userData.yml"
 }
 ```

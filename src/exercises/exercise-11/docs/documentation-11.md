@@ -118,7 +118,7 @@ resource "hcloud_ssh_key" "loginUser" {
 }
 ```
 
-3. Create `networks.tf` containing:
+3. Create `network.tf` containing:
 
 ```terraform
 resource "hcloud_firewall" "sshFw" {

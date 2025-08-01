@@ -16,7 +16,7 @@ In this exercise, you use **Terraform** to provision a Hetzner Cloud server and 
 
 ### Prerequisits
 
-Create a `main.tf`, `outputs.tf`, `variables.tf`, `networks.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
+Create a `main.tf`, `outputs.tf`, `variables.tf`, `network.tf`,`providers.tf` and `secrets.auto.tfvars` like in [1 Incrementally Creating A Base System](../../exercise-11/docs/documentation-11.md).
 
 ### Preparing the user_data script
 
@@ -60,7 +60,7 @@ systemctl enable nginx
 
 ### Allow HTTP traffic in the firewall
 
-1. Modify (or create) a firewall resource in your `networks.tf`:
+1. Modify (or create) a firewall resource in your `network.tf`:
 
 ```terraform
 resource "hcloud_firewall" "ssh" {
