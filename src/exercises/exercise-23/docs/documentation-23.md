@@ -40,33 +40,67 @@ terraform apply
 
 ### Configuring Nginx on the Server
 
-1. login into the server:
+1. Copy the certificates to the server:
+
+```bash
+scp gen/certificate.pem gen/private.pem root@<your_server_ip>:/tmp/
+```
+
+2. login into the server:
 
 ```bash
 ssh root@<your-server-address>
 ```
 
-2. Modify `/etc/nginx/sites-available/default` to enable SSL:
+3. Move to files to the correct location:
 
 ```bash
-# SSL configuration
-listen 443 ssl default_server;
-listen [::]:443 ssl default_server;
-
-ssl_certificate     /path/to/certificate.pem;
-ssl_certificate_key /path/to/private.pem;
-
-include snippets/snakeoil.conf;
+sudo mkdir -p /etc/nginx/ssl
+sudo mv /tmp/certificate.pem /etc/nginx/ssl/
+sudo mv /tmp/private.pem /etc/nginx/ssl/
+sudo chmod 600 /etc/nginx/ssl/*
 ```
 
-3. Test the configuration:
+4. Modify `/etc/nginx/sites-available/default` to enable SSL:
 
 ```bash
-nginx -t
+sudo nano /etc/nginx/sites-available/default
+```
+
+5. Add content to default page:
+
+```bash
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+
+    ssl_certificate /etc/nginx/ssl/certificate.pem;
+    ssl_certificate_key /etc/nginx/ssl/private.pem;
+
+    root /var/www/html;
+    index index.html index.htm index.nginx-debian.html;
+}
+```
+
+6. Test the config:
+
+```bash
+sudo nginx -t
+```
+
+!!! Success
+    ```bash
+    nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+    nginx: configuration file /etc/nginx/nginx.conf test is successful
+    ```
+
+6. Restart the webserver to save config:
+
+```bash
 systemctl restart nginx
 ```
 
-4. Verify HTTPS access by opening these addresses in your browser:
+7. Verify HTTPS access by opening these addresses in your browser:
 
 ```url
 https://g11.sdi.hdm-stuttgart.cloud
@@ -75,9 +109,9 @@ https://mail.g11.sdi.hdm-stuttgart.cloud
 ```
 
 !!! Note
-    Inspect the certificate to ensure it includes g03.sdi.hdm-stuttgart.cloud and *.g03.sdi.hdm-stuttgart.cloud.
+    Inspect the certificate to ensure it includes g03.sdi.hdm-stuttgart.cloud and *.g011.sdi.hdm-stuttgart.cloud.
 
-5. Switch to production:
+8. Switch to production:
 
 Update the ACME provider URL to `https://acme-v02.api.letsencrypt.org/directory` and regenerate the certificate. Copy the new certificate to the server and verify HTTPS access again.
 
