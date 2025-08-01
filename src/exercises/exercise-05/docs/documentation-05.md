@@ -11,7 +11,9 @@ Using SSH keys eliminates this repetitive authentication by providing a secure, 
 
 1. Output the content from your public key file with the command:
    
-`cat ~/.ssh/id_ed25519.pub`
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
 
 2. Copy the content
 3. Login to your GitLab account and navigate over the GUI to:
@@ -28,7 +30,9 @@ Using SSH keys eliminates this repetitive authentication by providing a secure, 
 
 1. Try to clone a repository with the SSH URL:
 
-`git clone git@gitlab.mi.hdm-stuttgart.de:<username>/<repository>.git`
+```bash
+git clone git@gitlab.mi.hdm-stuttgart.de:<username>/<repository>.git
+```
 
 !!! Info
     On the first connection, confirm the host fingerprint. If your SSH key has a passphrase, you’ll be prompted to enter it once.
@@ -40,7 +44,7 @@ Using SSH keys eliminates this repetitive authentication by providing a secure, 
 
 Make a change, commit and push it:
 
-```
+```bash
 git add .
 git commit -m "Initial commit via SSH"
 git push origin main
@@ -52,7 +56,9 @@ git push origin main
 
 Make a remote change and pull to your local git:
 
-`git pull`
+```bash
+git pull
+```
 
 !!! Info
     Git synchronizes using the same SSH-secured connection.

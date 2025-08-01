@@ -10,11 +10,15 @@ System administrators often need to watch log files in real time to diagnose iss
 
 1. Connect to your server:
 
-`ssh root@<your-server-ip>`
+```bash
+ssh root@<your-server-ip>
+```
 
 2. Run real-time log monitoring on the authentifaction log:
 
-`sudo tail -f /var/log/auth.log`
+```bash
+sudo tail -f /var/log/auth.log
+```
 
 !!! Info
     You will now see live updates of login and authentication events.
@@ -28,7 +32,7 @@ System administrators often need to watch log files in real time to diagnose iss
 
 Log in to the same server from a different machine and oberserve the terminal wher `tail -f` is running:
 
-```
+```bash
 Jul 19 17:44:23 debian sshd[1325]: Accepted publickey for root from <partner-ip> port 54822 ssh2: ED25519 SHA256:...
 Jul 19 17:44:23 debian sshd[1325]: pam_unix(sshd:session): session opened for user root(uid=0) by (uid=0)
 ```

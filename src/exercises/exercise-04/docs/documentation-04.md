@@ -13,21 +13,27 @@ On most modern Linux distributions the ssh-agent is installed as a part of the O
 
 Begin by launching the agent in your shell:
 
-`eval "$(ssh-agent -s)"`
+```bash
+eval "$(ssh-agent -s)"
+```
 
 If successful, it returns a process ID like:
 
-`Agent pid 5678`
+```bash
+Agent pid 5678
+```
 
 ### Setting up the Agent
 
 1. Load your private key into the agent:
 
-`ssh-add ~/.ssh/id_ed25519`
+```bash
+ssh-add ~/.ssh/id_ed25519
+```
 
 2. If the key is protected by a passphrase, you will be prompted once:
 
-```
+```bash
 Enter passphrase for /home/user/.ssh/id_ed25519:
 Identity added: /home/user/.ssh/id_ed25519
 ```
@@ -37,7 +43,9 @@ Identity added: /home/user/.ssh/id_ed25519
 
 3. Confirm that the agent is active:
 
-`printenv | grep SSH_AUTH_SOCK`
+```bash
+printenv | grep SSH_AUTH_SOCK
+```
 
 !!! Note
     Expected Output: `SSH_AUTH_SOCK=/run/user/1000/keyring/ssh`

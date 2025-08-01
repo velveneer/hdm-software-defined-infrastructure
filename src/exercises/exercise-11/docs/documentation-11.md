@@ -26,7 +26,7 @@ mkdir terraform-hello && cd terraform-hello
 
 2. Create `main.tf` containing:
 
-```
+```terraform
 resource "hcloud_server" "web" {
   name         = "web"
   image        = "debian-12"

@@ -44,14 +44,18 @@ In the Hetzner Cloud Console:
 
 Run this command in your local terminal:
 
-`ping <ypur-server-ip>`
+```bash
+ping <ypur-server-ip>
+```
 
 !!! Info
     The server responds to ICMP packets, confirming that the firewall rule works.
 
 Try to connect to your server via SSH:
 
-`ssh root@<your-server-ip>`
+```bash
+ssh root@<your-server-ip>
+```
 
 !!! Note
     Your connection should time out because port 22 is not allowed by the firewall
@@ -65,7 +69,7 @@ Try to connect to your server via SSH:
     - `Action`: Allow
 3. Retry the SSH Connection:
 
-```
+```bash
 ssh root@<server-ip>
 hostname
 ```
@@ -77,7 +81,7 @@ hostname
 
 Run these commands in a terminal on your server:
 
-```
+```bash
 apt update
 apt upgrade -y
 aptitude -y upgrade
@@ -91,11 +95,15 @@ reboot
 
 To install the webser NGINX run this commands:
 
-`apt install nginx -y`
+```bash
+apt install nginx -y
+```
 
 To verify that the installation was successful use:
 
-`systemctl status nginx`
+```bash
+systemctl status nginx
+```
 
 !!! Note
     The output should show NGINX running and enabled.
@@ -104,7 +112,9 @@ To verify that the installation was successful use:
 
 1. On the server run:
 
-`wget -O - http://<your-server-ip>`
+```bash
+wget -O - http://<your-server-ip>
+```
 
 !!! Note
     You should see the NGINX welcome page HTML returned.

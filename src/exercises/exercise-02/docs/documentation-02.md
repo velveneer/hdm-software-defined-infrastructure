@@ -16,11 +16,13 @@ When a server is deleted and recreated while using the same IP address, its uniq
 
 When you try to connect to the new server via SSH:
 
-`ssh root@<your-server-ip>`
+```bash
+ssh root@<your-server-ip>
+```
 
 You will get an output in the console containing:
 
-```
+```bash
 ~$ ssh root@<your-server-ip>
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
@@ -42,12 +44,14 @@ SSH saves server host keys in ~/.ssh/known_hosts. When connecting again, it comp
 
 ### How to fix the Host Key Conflict
 
-!!! Warning
-    Only do this if you are certain that the server was intentionally recreated and the IP address was reused for the same purpose.
-
 You can either remove the old key with the command:
 
-`ssh-keygen -R <your-server-ip>`
+```bash
+ssh-keygen -R <your-server-ip>
+```
+
+!!! Warning
+    Only do this if you are certain that the server was intentionally recreated and the IP address was reused for the same purpose.
 
 !!! Note
     This deletes the old entry. When you reconnect, SSH will ask you to trust the new fingerprint.
@@ -61,8 +65,7 @@ Or manually edit your Known Host file:
 3. Reconnect and accept the new fingerprint
 
 !!! Warning
-    Do not copy keys between servers. Each server must have its own unique host key.
-    Always confirm why the host key changed and verify the fingerprint after resolving the conflict.
+    Do not copy keys between servers. Each server must have its own unique host key. Always confirm why the host key changed and verify the fingerprint after resolving the conflict.
 
 ## Related Links
 

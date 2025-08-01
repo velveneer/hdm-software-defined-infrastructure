@@ -12,27 +12,33 @@ X11 forwarding allows you to run a graphical application on a remote host but di
 
 2. Install and start Nginx on the server:
 
-```
+```bash
 apt install nginx -y
 systemctl status nginx
 ```
 
 3. Check that Nginx is reachable from the server itself:
 
-`curl http://localhost`
+```bash
+curl http://localhost
+```
 
 4. In the firewall, allow only SSH (TCP port 22) and remove HTTP (TCP port 80)
 
 5. Test that HTTP
 
-`curl http://<server-ip>`
+```bash
+curl http://<server-ip>
+```
 
 !!! Note
     Expected result: `connection refused or timeout`
 
 6. Install `xauth`, which is required for managing X11 authentication:
 
-`apt install xauth`
+```bash
+apt install xauth
+```
 
 ### Using X11 Forwarding
 
@@ -43,14 +49,18 @@ If your local machine is a linux system X11 is included by default. On other sys
 
 1. Connect with X11 Forwarding using the `-Y` flag:
 
-`ssh -Y root@<your-server-ip>`
+```bash
+ssh -Y root@<your-server-ip>
+```
 
 !!! Info
     This enables secure X11 forwarding.
 
 2. Install Firefox on the server:
 
-`apt install firefox-esr`
+```bash
+apt install firefox-esr
+```
 
 !!! Warning
     This may take some time, so using a slightly larger server instance is recommended.

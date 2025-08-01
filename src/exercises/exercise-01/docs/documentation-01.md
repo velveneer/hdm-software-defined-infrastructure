@@ -63,19 +63,22 @@ This exercise teaches how to:
 
 1. Conntect to the server via a terminal with ssh:
 
-`ssh root@<your-server-ip`
+```bash
+ssh root@<your-server-ip>
+```
 
 !!! Note
-    You can copy the ip address from the Hetzner Console
+    You can copy the IP address from the Hetzner Console.
 
 2. On the first connection you'll see a fingerprint prompt:
 
-```
+```bash
 ssh root@95.216.187.60
 The authenticity of host '95.216.187.60 (95.216.187.60)' can't be established.
 ED25519 key fingerprint is SHA256:vpV7B+l9RLQ+SwTMqtkk7YbICBhyhi2OP780+WVEFMY.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
+
 ```
 
 3. Answer `yes` in the console to trust the server
@@ -88,18 +91,19 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 4. After confirming the fingerprint, change the root password in the console:
 
-```
+```bash
 Changing password for root:
 Current password:
 New password:
 Retype new password:
+
 ```
 
 ### Accessing Server via Hetzner Console
 
 Hetzner offers a way to access the server over a built-in console inside the webapplication.
 
-1. In the Hetzner GUI got to `server view`
+1. In the Hetzner GUI go to `server view`
 2. Click the terminal icon `>_`
 3. Log in with the credentials you received in an email
 

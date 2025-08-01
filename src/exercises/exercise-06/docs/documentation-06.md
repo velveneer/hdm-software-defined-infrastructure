@@ -12,7 +12,7 @@ In many infrastructures, some systems are located in restricted networks and can
 
 Edit `~/.ssh/config`:
 
-```
+```text
 Host hostA
     HostName <hostA-address>
     User root
@@ -29,7 +29,7 @@ Host hostB
 
 2. Before connecting, start the SSH agent and load your private key:
 
-```
+```bash
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ```
@@ -43,7 +43,9 @@ ssh-add ~/.ssh/id_ed25519
 
 From your local machine:
 
-`ssh hostA`
+```bash
+ssh hostA
+```
 
 !!! Info
     You are now inside Host A while your local SSH agent is available to it.
@@ -52,7 +54,9 @@ From your local machine:
 
 From within Host A:
 
-`ssh hostB`
+```bash
+ssh hostB
+```
 
 !!! Info
     This works even though Host B doesn’t have your private key, because the authentication is forwarded from your local workstation.
@@ -61,7 +65,7 @@ From within Host A:
 
 Exit Host B and then Host A:
 
-```
+```bash
 exit
 exit
 ```
@@ -70,7 +74,9 @@ exit
 
 Try to connect directly from your workstation to Host B:
 
-`ssh hostB`
+```bash
+ssh hostB
+```
 
 !!! Warning
     This fails with: `Permission denied (publickey).` Host B only allows access through Host A.
@@ -79,11 +85,16 @@ Try to connect directly from your workstation to Host B:
 
 If you log in to Host B (through Host A) and attempt to connect back to Host A:
 
-`hostA`
+```bash
+hostA
+```
 
-You will again see:
+!!! Fail
+    You will again see:
 
-`Permission denied (publickey).`
+    ```bash
+    Permission denied (publickey).
+    ```
 
 !!! Info 
     This demonstrates that agent forwarding is one-directional. It allows the initial remote host to use your local agent, but doesn’t cascade to subsequent reverse connections.
