@@ -10,6 +10,7 @@ In this exercise, we extend an existing web server by:
 
 A DNS `A` record maps a hostname to an IPv4 address.  
 In this exercise you create two records:
+
 - `www.gXY.sdi.hdm-stuttgart.cloud` → Server IP  
 - `gXY.sdi.hdm-stuttgart.cloud` → Server IP  
 
@@ -36,6 +37,7 @@ rule {
   port       = "443"
   source_ips = ["0.0.0.0/0", "::/0"]
 }
+```
 
 2. Apply changes:
 
