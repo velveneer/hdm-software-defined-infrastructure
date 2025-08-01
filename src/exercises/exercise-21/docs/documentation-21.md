@@ -8,6 +8,37 @@
 
 Create the same files and folder structure as done before in exercise [20 Creating Host With Corresponding DNS Entries](../../exercise-20/docs/documentation-20.md).
 
+The final folder structure will be:
+```text
+src
+├── KnownHostsByModule
+│   ├── (bin)
+│   │   ├── (scp)
+│   │   └── (ssh)
+│   ├── (gen)
+│   │   └── (known_hosts)
+│   ├── (work-1)
+│   │   ├── (bin)
+│   ├── (work-2)
+│   │   ├── (bin)
+│   ├── tpl
+│   │   └── userData.yml
+│   ├── config.auto.tfvars
+│   ├── secrets.auto.tfvats
+│   ├── main.tf
+│   ├── network.tf
+│   ├── outputs.tf
+│   ├── providers.tf
+│   └── variables.tf
+└── Modules
+    └── SshKnownHosts        
+        ├── tpl
+        │   ├── scp.sh
+        │   └── ssh.sh
+        ├── main.tf
+        └── variables.tf
+```
+
 ### Defining Server Count
 
 1. Define a variable where the number of servers and the base name gets defined in `/KnownHostsByModule/config.auto.tfvars`:
