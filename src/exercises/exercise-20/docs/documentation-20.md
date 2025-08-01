@@ -6,7 +6,7 @@
 
 ### Prerequisits
 
-Create the same files and folder structure as done before in exercise [19 Creating Host With Corresponding DNS entries](../../exercise-20/docs/documentation-20.md).
+Create the same files and folder structure as done before in exercise [19 Creating DNS Records](../../exercise-19/docs/documentation-19.md).
 
 ### Configuring Known Host Generator
 
@@ -79,7 +79,7 @@ ssh \
 
 ### Deploy and Verify
 
-1. Initialize and apply Terraform inside `/KnownHostsByModule`:
+Initialize and apply Terraform inside `/KnownHostsByModule`:
 
 ```bash
 terraform init

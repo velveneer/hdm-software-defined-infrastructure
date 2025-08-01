@@ -16,10 +16,10 @@ variable "dns_secret" {
 # DNS Input Variables
 variable "dns_zone" {
   type        = string
-  description = "DNS zone (must end with a dot)"
+  description = "DNS zone must end with a dot"
   validation {
     condition     = can(regex("\\.$", var.dns_zone))
-    error_message = "dnsZone must end with a dot (e.g., g12.sdi.hdm-stuttgart.cloud.)"
+    error_message = "dns_zone must end with a dot (e.g., g11.sdi.hdm-stuttgart.cloud.)"
   }
 }
 
