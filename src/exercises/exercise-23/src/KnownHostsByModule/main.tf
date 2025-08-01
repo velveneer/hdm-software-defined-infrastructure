@@ -10,16 +10,19 @@ resource "tls_private_key" "host" {
 }
  */
 resource "tls_private_key" "host" {
+  count     = var.server_count
   algorithm = "RSA"
 }
 
 resource "acme_registration" "reg" {
-  account_key_pem = tls_private_key.host.private_key_pem
-  email_address   = "jr125@hdm-stuttgart.de"
+  count     = var.server_count
+  account_key_pem = tls_private_key.host[count.index].private_key_pem
+  email_address   = "billituss@googlemail.com"
 }
 
 resource "acme_certificate" "certificate" {
-  account_key_pem = acme_registration.reg.account_key_pem
+  count     = var.server_count
+  account_key_pem = acme_registration.reg[count.index].account_key_pem
   common_name     = "*.g11.sdi.hdm-stuttgart.cloud"
 
   dns_challenge {
@@ -35,12 +38,14 @@ resource "acme_certificate" "certificate" {
 }
 
 resource "local_file" "private_key" {
-  content  = acme_certificate.certificate.private_key_pem
+  count     = var.server_count
+  content  = acme_certificate.certificate[count.index].private_key_pem
   filename = "${path.module}/gen/private.pem"
 }
 
 resource "local_file" "certificate" {
-  content  = acme_certificate.certificate.certificate_pem
+  count     = var.server_count
+  content  = acme_certificate.certificate[count.index].certificate_pem
   filename = "${path.module}/gen/certificate.pem"
 }
 
@@ -61,8 +66,9 @@ resource "local_file" "server_public_key" {
 
 # Add local SSH Public Key
 resource "hcloud_ssh_key" "loginUser" {
-  name       = var.loginUser_name
-  public_key = file("~/.ssh/id_ed25519.pub")
+  count      = var.server_count
+  name       = "${var.loginUser_name}-${count.index}"
+  public_key = tls_private_key.host[count.index].public_key_openssh
 }
 
 # Add SSH key and Volume to userData.yml
@@ -71,7 +77,7 @@ resource "local_file" "user_data" {
   content = templatefile("tpl/userData.yml", {
     host_ed25519_private = local_file.server_private_key[count.index].content
     host_ed25519_public  = local_file.server_public_key[count.index].content
-    devopsSSHPublicKey   = hcloud_ssh_key.loginUser.public_key
+    devopsSSHPublicKey   = hcloud_ssh_key.loginUser[count.index].public_key
     volume_name          = hcloud_volume.volume[count.index].name
     volume_id            = hcloud_volume.volume[count.index].id
   })
@@ -85,14 +91,15 @@ resource "hcloud_server" "web" {
   image        = "debian-12"
   server_type  = "cx22"
   firewall_ids = [hcloud_firewall.sshFw.id]
-  ssh_keys     = [hcloud_ssh_key.loginUser.id]
+  ssh_keys     = [hcloud_ssh_key.loginUser[count.index].id]
   user_data    = local_file.user_data[count.index].content
 }
 
 # Link module to server
 module "createSshKnownHosts" {
+  count        = var.server_count
   source              = "../Module/SshKnownHosts"
-  loginName           = hcloud_ssh_key.loginUser.name
+  loginName           = hcloud_ssh_key.loginUser[count.index].name
   dnsZone             = var.dns_zone
   serverName          = var.server_name 
   server_count         = var.server_count 

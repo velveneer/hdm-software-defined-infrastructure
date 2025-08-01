@@ -219,8 +219,6 @@ terraform init
 terraform apply
 ```
 
-
-
 !!! success
   After running terraform apply, you will find:
   - gen/certificate.pem: The wildcard certificate
