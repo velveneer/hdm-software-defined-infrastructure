@@ -7,18 +7,6 @@ The ssh-agent service solves this problem by storing unlocked keys securely in m
 
 On most modern Linux distributions the ssh-agent is installed as a part of the OpenSSH package. Check before if you're using a minimal distribution and install it in case it's not included.
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[ssh-keygen](https://linux.die.net/man/1/ssh-keygen)
-
-[ssh-passphrase](https://www.ssh.com/academy/ssh/passphrase)
-
-[ssh-agent](https://linux.die.net/man/1/ssh-agent)
-
-[KeepassXC SSH Agent Integration](https://keepassxc.org/docs/#faq-ssh-agent-how)
-
 ## Solution 
 
 ### Starting the SSH Agent
@@ -60,3 +48,14 @@ Identity added: /home/user/.ssh/id_ed25519
 !!! Warning
     Forgetting to run `ssh-add` will still prompt for the passphrase.
 
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[ssh-keygen](https://linux.die.net/man/1/ssh-keygen)
+
+[ssh-passphrase](https://www.ssh.com/academy/ssh/passphrase)
+
+[ssh-agent](https://linux.die.net/man/1/ssh-agent)
+
+[KeepassXC SSH Agent Integration](https://keepassxc.org/docs/#faq-ssh-agent-how)

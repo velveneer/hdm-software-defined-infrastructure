@@ -5,14 +5,6 @@
 When working with Git repositories, HTTPS access often requires re-entering a username and password or personal access token for every push and pull operation.
 Using SSH keys eliminates this repetitive authentication by providing a secure, passwordless connection. Once a public key is registered in the GitLab profile, it enables encrypted communication and seamless Git operations without manually typing credentials.
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[Use SSH keys to communicate with GitLab](https://docs.gitlab.com/user/ssh)
-
-[MI GitLab](https://gitlab.mi.hdm-stuttgart.de/)
-
 ## Solution
 
 ### Adding Public SSH Key to GitLab
@@ -68,3 +60,10 @@ Make a remote change and pull to your local git:
 !!! Info
     Check your SSH connection directly with `ssh -T git@gitlab.mi.hdm-stuttgart.de`
 
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[Use SSH keys to communicate with GitLab](https://docs.gitlab.com/user/ssh)
+
+[MI GitLab](https://gitlab.mi.hdm-stuttgart.de/)

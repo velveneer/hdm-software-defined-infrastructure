@@ -4,14 +4,6 @@
 
 Searching through the entire file system with tools like find can be slow because it scans directories in real-time. Index-based search tools like plocate use a pre-built database of file names that allows instant lookups. However, the index only reflects the file system state at the time it was last updated, meaning new files won’t appear and deleted files might still show up until the index is refreshed.
 
-## Related Links
-
-[How to use Nano](https://linuxize.com/post/how-to-use-nano-text-editor/)
-
-[SSH Guide](https://docstore.mik.ua/orelly/networking_2ndEd/ssh/)
-
-[Linux manual](https://man7.org/linux/man-pages/man1/rm.1.html)
-
 ## Solution
 
 ### Setup
@@ -87,3 +79,10 @@ locate localtest
 !!! Note 
     This time, there is no output, as the deleted file has been removed from the index.
 
+## Related Links
+
+[How to use Nano](https://linuxize.com/post/how-to-use-nano-text-editor/)
+
+[SSH Guide](https://docstore.mik.ua/orelly/networking_2ndEd/ssh/)
+
+[Linux manual](https://man7.org/linux/man-pages/man1/rm.1.html)

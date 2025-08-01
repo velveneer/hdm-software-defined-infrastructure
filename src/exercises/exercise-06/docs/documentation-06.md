@@ -4,13 +4,6 @@
 
 In many infrastructures, some systems are located in restricted networks and can only be accessed through an intermediate “jump host”. Copying private SSH keys onto each host is considered insecure because it increases the risk of key compromise. A safer approach is SSH agent forwarding, which allows you to reuse your local SSH credentials when hopping through one or more intermediate hosts, without ever transferring your private key.
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-[SSH jump host](https://wiki.gentoo.org/wiki/SSH_jump_host)
-[SSH Agent Forwarding Guide](https://developer.mozilla.org/en-US/docs/Glossary/SSH_Agent_Forwarding)
-[OpenSSH Manual: `ForwardAgent`](https://man.openbsd.org/ssh_config#ForwardAgent)
-
 ## Solution 
 
 ### SSH Configuration for Agent Forwarding
@@ -95,3 +88,9 @@ You will again see:
 !!! Info 
     This demonstrates that agent forwarding is one-directional. It allows the initial remote host to use your local agent, but doesn’t cascade to subsequent reverse connections.
 
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+[SSH jump host](https://wiki.gentoo.org/wiki/SSH_jump_host)
+[SSH Agent Forwarding Guide](https://developer.mozilla.org/en-US/docs/Glossary/SSH_Agent_Forwarding)
+[OpenSSH Manual: `ForwardAgent`](https://man.openbsd.org/ssh_config#ForwardAgent)

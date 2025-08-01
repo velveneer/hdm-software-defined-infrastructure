@@ -83,3 +83,17 @@ Opem a browser in your local machine and navigate to:
 
 !!! Info
     Even though port 80 is blocked externally, you now see the Nginx welcome page via the secure SSH tunnel.
+
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[SSH jump host](https://wiki.gentoo.org/wiki/SSH_jump_host)
+
+[SSH Agent Forwarding Guide](https://developer.mozilla.org/en-US/docs/Glossary/SSH_Agent_Forwarding)
+
+[OpenSSH Manual: `ForwardAgent`](https://man.openbsd.org/ssh_config#ForwardAgent)
+
+[Nginx](https://docs.Nginx.com/Nginx/admin-guide/web-server)
+
+[HTTP](https://www.w3.org/Protocols/)

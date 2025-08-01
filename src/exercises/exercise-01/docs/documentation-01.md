@@ -13,24 +13,6 @@ This exercise teaches how to:
 
 - Understand and verify SSH host keys to prevent security risks
 
-## Related Links
-
-[Hetzner Login](https://accounts.hetzner.com/login)
-
-[Hetzner Console](https://console.hetzner.cloud/)
-
-[ICMP](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol)
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[How SSH Works](https://www.sectigo.com/resource-library/what-is-an-ssh-key#How%20do%20SSH%20keys%20work?)
-
-[GUI](https://en.wikipedia.org/wiki/Graphical_user_interface)
-
-[Debian 12](https://www.debian.org/releases/bookworm/)
-
-[How Firewalls Work](https://www.cisco.com/site/us/en/learn/topics/security/what-is-a-firewall.html#tabs-69d6a56dd3-item-fdd67b2fb8-tab)
-
 ## Prerequisits
 
 ### Project Access
@@ -124,3 +106,20 @@ Hetzner offers a way to access the server over a built-in console inside the web
 !!! Warning
     Due to keymapping issues you may need to change your keyboard layout to type the correct characters inside the built-in console.
 
+## Related Links
+
+[Hetzner Login](https://accounts.hetzner.com/login)
+
+[Hetzner Console](https://console.hetzner.cloud/)
+
+[ICMP](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol)
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[How SSH Works](https://www.sectigo.com/resource-library/what-is-an-ssh-key#How%20do%20SSH%20keys%20work?)
+
+[GUI](https://en.wikipedia.org/wiki/Graphical_user_interface)
+
+[Debian 12](https://www.debian.org/releases/bookworm/)
+
+[How Firewalls Work](https://www.cisco.com/site/us/en/learn/topics/security/what-is-a-firewall.html#tabs-69d6a56dd3-item-fdd67b2fb8-tab)

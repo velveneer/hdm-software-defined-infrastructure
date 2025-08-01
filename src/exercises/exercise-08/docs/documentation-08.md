@@ -4,20 +4,6 @@
 
 X11 forwarding allows you to run a graphical application on a remote host but display its window on your local desktop, all over a secure SSH connection. This is useful when the remote host is locked down (e.g., only SSH allowed, HTTP blocked) but you still need to use graphical tools, like a web browser, without exposing new network ports.
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[SSH jump host](https://wiki.gentoo.org/wiki/SSH_jump_host)
-
-[SSH Agent Forwarding Guide](https://developer.mozilla.org/en-US/docs/Glossary/SSH_Agent_Forwarding)
-
-[OpenSSH Manual: `ForwardAgent`](https://man.openbsd.org/ssh_config#ForwardAgent)
-
-[Nginx](https://docs.Nginx.com/Nginx/admin-guide/web-server)
-
-[HTTP](https://www.w3.org/Protocols/)
-
 ## Solution
 
 ### Server Setup
@@ -79,3 +65,16 @@ If your local machine is a linux system X11 is included by default. On other sys
 !!! Note
     If the GUI isn't showing up make sure that the X11 server is running and that your local machine has the appropiate access.
 
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[SSH jump host](https://wiki.gentoo.org/wiki/SSH_jump_host)
+
+[SSH Agent Forwarding Guide](https://developer.mozilla.org/en-US/docs/Glossary/SSH_Agent_Forwarding)
+
+[OpenSSH Manual: `ForwardAgent`](https://man.openbsd.org/ssh_config#ForwardAgent)
+
+[Nginx](https://docs.Nginx.com/Nginx/admin-guide/web-server)
+
+[HTTP](https://www.w3.org/Protocols/)

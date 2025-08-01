@@ -4,10 +4,6 @@
 
 System administrators often need to watch log files in real time to diagnose issues or monitor activities such as user logins. The tail -f command allows you to continuously view the end of a log file and see updates as they happen.
 
-## Related Links
-
-[Tail Documentation](https://man7.org/linux/man-pages/man1/tail.1.html)
-
 ## Solution
  
 ### Setup Server for Monitoring
@@ -53,3 +49,6 @@ When you logout from one of the connected machines additional output for the ses
 !!! Warning
     Use `exit` to trigger logout events without problems.
     
+## Related Links
+
+[Tail Documentation](https://man7.org/linux/man-pages/man1/tail.1.html)

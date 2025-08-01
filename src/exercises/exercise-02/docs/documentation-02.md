@@ -4,14 +4,6 @@
 
 When a server is deleted and recreated while using the same IP address, its unique SSH host key changes. SSH clients detect this mismatch and block the connection to prevent potential man-in-the-middle attacks. Understanding why this warning occurs and how to resolve it safely is essential for managing dynamic cloud environments where servers are frequently replaced or re-provisioned.
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[Hetzner Login](https://accounts.hetzner.com/login)
-
-[Hetzner Console](https://console.hetzner.cloud/)
-
 ## Solution
 
 ### Deletion and recreation of server
@@ -71,3 +63,11 @@ Or manually edit your Known Host file:
 !!! Warning
     Do not copy keys between servers. Each server must have its own unique host key.
     Always confirm why the host key changed and verify the fingerprint after resolving the conflict.
+
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[Hetzner Login](https://accounts.hetzner.com/login)
+
+[Hetzner Console](https://console.hetzner.cloud/)

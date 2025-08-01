@@ -9,28 +9,6 @@ Default cloud servers are often configured for convenience rather than security.
 - Keeping the system up to date
 - Deploying a basic web service (NGINX) under these security constraints
 
-## Related Links
-
-[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
-
-[Hetzner Login](https://accounts.hetzner.com/login)
-
-[Hetzner Console](https://console.hetzner.cloud/)
-
-[ssh-keygen](https://linux.die.net/man/1/ssh-keygen)
-
-[ssh-passphrase](https://www.ssh.com/academy/ssh/passphrase)
-
-[scp](https://linux.die.net/man/1/scp)
-
-[NGINX](https://docs.nginx.com/nginx/admin-guide/web-server)
-
-[wget](https://linux.die.net/man/1/wget)
-
-[HTTP](https://www.w3.org/Protocols/)
-
-[How Firewalls Work](https://www.cisco.com/site/us/en/learn/topics/security/what-is-a-firewall.html#tabs-69d6a56dd3-item-fdd67b2fb8-tab)
-
 ## Solution
 
 ### Creating a Firewall
@@ -148,3 +126,24 @@ To verify that the installation was successful use:
 !!! Note
     Now the NGINX welcome page should load successfully.
 
+## Related Links
+
+[SSH](https://en.wikipedia.org/wiki/Secure_Shell)
+
+[Hetzner Login](https://accounts.hetzner.com/login)
+
+[Hetzner Console](https://console.hetzner.cloud/)
+
+[ssh-keygen](https://linux.die.net/man/1/ssh-keygen)
+
+[ssh-passphrase](https://www.ssh.com/academy/ssh/passphrase)
+
+[scp](https://linux.die.net/man/1/scp)
+
+[NGINX](https://docs.nginx.com/nginx/admin-guide/web-server)
+
+[wget](https://linux.die.net/man/1/wget)
+
+[HTTP](https://www.w3.org/Protocols/)
+
+[How Firewalls Work](https://www.cisco.com/site/us/en/learn/topics/security/what-is-a-firewall.html#tabs-69d6a56dd3-item-fdd67b2fb8-tab)
