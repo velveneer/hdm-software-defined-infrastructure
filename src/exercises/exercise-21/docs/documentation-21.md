@@ -1,6 +1,15 @@
 # Creating A Fixed Number Of Servers
 
-## Technical Documentation 
+## Technical Background 
+
+Infrastructure automation benefits from being able to provision multiple servers with consistent configuration in a single step. Terraform enables this using the `count` meta-argument, which allows resources (servers, keys, DNS records, scripts) to be created dynamically based on a configurable number.  
+
+For each server, we need to ensure that:  
+- Each instance has **its own unique SSH host key pair** to maintain trust separation.  
+- Each instance receives its own **DNS A record** for easy access using a predictable naming scheme (`your-server-1`, `your-server-2`, …).  
+- Each instance has its own local helper scripts (`ssh`, `scp`) and a `known_hosts` file placed in a dedicated directory, enabling per-server secure access.  
+
+A critical point when generating DNS entries is avoiding configuration mistakes such as **duplicate alias names** or aliases identical to the server's primary hostname. These cause Terraform plan/apply errors and must be prevented by validation rules in the variable definitions.
 
 ## Solution 
 
@@ -39,9 +48,12 @@ src
         └── variables.tf
 ```
 
+!!! note
+  Ensure that template files and wrapper scripts are placed in the correct paths. Terraform template rendering fails if relative paths are incorrect.
+
 ### Defining Server Count
 
-1. Define a variable where the number of servers and the base name gets defined in `/KnownHostsByModule/config.auto.tfvars`:
+1. Create a variable where the number of servers and the base name gets defined in `/KnownHostsByModule/config.auto.tfvars`:
 
 ```terraform
 server_count   = 2
@@ -65,6 +77,9 @@ variable "server_base_name" {
 }
 ```
 
+!!! info
+  Validation rules prevent accidental creation of too many servers, which could lead to unexpected cost or quota issues.
+
 ### Updating Resources in `main.tf`
 
 1. Create a `locals` array in `/KnownHostsByModule/main.tf`:
@@ -75,8 +90,8 @@ locals {
 }
 ```
 
-!!! Note 
-    This array contains the name of each server
+!!! note
+  This array holds all dynamically generated server names.
 
 2. Add a counter to `host` resource in `/KnownHostsByModule/main.tf`:
 
@@ -90,6 +105,9 @@ resource "tls_private_key" "host" {
 !!! Note
     This creates a SSH key pair for each server.
 
+!!! warning
+  Never reuse the same private key for multiple servers. Each server must have a unique host key to maintain secure SSH trust.
+
 3. Add a counter to private and public key resources in `/KnownHostsByModule/main.tf`:
 
 ```terraform
@@ -101,12 +119,16 @@ resource "local_file" "server_private_key" {
 }
 
 resource "local_file" "server_public_key" {
-  count           = var.server_ount
+  count           = var.server_count
   content         = tls_private_key.host[count.index].public_key_openssh
   filename        = "gen/host_public_key_${count.index}.pub"
   file_permission = "644"
 }
 ```
+
+!!! note
+  `600` permissions restrict private key access to the owner, increasing security.
+
 4. Add count to Cloud-init resource in `/KnownHostsByModule/main.tf`:
 
 ```terraform
@@ -124,7 +146,7 @@ resource "local_file" "user_data" {
 ```
 
 !!! Note
-    This updates the `user_data` resource to pass the assigned resource instances to the Cloud-init.
+    This Cloud-init script injects server-specific keys and volume references into each server at creation time.
 
 5. Add count to `hcloud_server` resource in `/KnownHostsByModule/main.tf`:
 
@@ -141,7 +163,7 @@ resource "hcloud_server" "web" {
 ```
 
 !!! Note 
-    This attaches the assigned resource for each server to the server instance.
+    This dynamically provisions one server per count index with its own initialization data.
 
 6. Update the module connection in `/KnownHostsByModule/main.tf`:
 
@@ -151,15 +173,15 @@ module "createSshKnownHosts" {
   loginName           = hcloud_ssh_key.loginUser.name
   dnsZone             = var.dns_zone
   serverName          = var.server_name 
-  serverCount         = var.server_count 
-  serverBaseName      = var.server_base_bame 
+  server_count         = var.server_count 
+  server_base_name      = var.server_base_name 
   host_public_keys   = [for key in tls_private_key.host : key.public_key_openssh]
   servers             = local.servers
 }
 ```
 
 !!! Note 
-    This passes the relevant data to the child module.
+    Passing data down into the child module keeps the configuration modular and reusable.
 
 ### Updating External Files In KnownByHostsModule
 
@@ -202,6 +224,9 @@ output "alias_fqdns" {
 }
 ```
 
+!!! note
+  Outputs allow quick verification of IP addresses and resource locations after deployment.
+
 2. Add a count to the resources in `/KnownHostsByModule/volumes.tf`:
 
 ```terraform
@@ -220,13 +245,15 @@ resource "hcloud_volume_attachment" "volume_attachment" {
   volume_id = hcloud_volume.volume[count.index].id
 }
 ```
+!!! info
+  Attaching volumes dynamically ensures every server can store its data separately.
 
 3. Add count to DNS resources in `/KnownHostsByModule/dns-records.tf`:
 
 ```terraform
 resource "dns_a_record_set" "aliases" {
-  count     = length(var.server_zliases)
-  zone      = var.dns_one
+  count     = length(var.server_aliases)
+  zone      = var.dns_zone
   name      = var.server_aliases[count.index]
   addresses = [var.server_ip]
   ttl       = 10
@@ -241,15 +268,30 @@ resource "dns_a_record_set" "records" {
 }
 ```
 
-// update output.tf dns
-
-// maybe update providers.tf with tls
+!!! warning
+  DNS propagation delays may cause temporary resolution issues right after terraform apply.
 
 ### Adjusting the Child Module
 
 1. Add the missing variable from the parent module to `/Module/SshKnownHosts/variables.tf`:
 
 ```terraform
+
+variable "loginName" {
+  type        = string
+  description = "User Name"
+}
+
+variable "dnsZone" {
+  type        = string
+  description = "DNS Zone of the server"
+}
+
+variable "serverName" {
+  type        = string
+  description = "name of the server"
+}
+
 variable "server_base_name" {
   type        = string
   description = "name of the server"
@@ -261,6 +303,11 @@ variable "server_count" {
 }
 
 variable "servers" {
+  type        = list(string)
+  description = "User Name"
+}
+
+variable "host_public_keys" {
   type        = list(string)
   description = "User Name"
 }
@@ -296,6 +343,9 @@ resource "local_file" "scp_wrapper" {
 }
 ```
 
+!!! note
+  Generating per-server known_hosts entries simplifies SSH access and reduces risk of MITM warnings.
+
 ### Deploy and Verify
 
 Initialize and apply Terraform inside `/KnownHostsByModule`:
@@ -305,6 +355,11 @@ terraform init
 terraform apply
 ```
 
+!!! success
+  After applying, verify:
+      - The expected number of servers were created.
+      - DNS records resolve correctly.
+      - Generated directories contain valid ssh and scp scripts and known_hosts entries.
 
 ## Related Links
 
