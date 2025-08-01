@@ -33,8 +33,8 @@ This exercise teaches how to:
 
 - `ICMP`: allows ping for connectivity testing
 
-!!! Warning
-    Leave the two inbound rules port 22 and ICMP untouched. Removing port 22 access will lock you out of your server.
+    !!! Warning
+        Leave the two inbound rules port 22 and ICMP untouched. Removing port 22 access will lock you out of your server.
 
 3. Name the firewall (e.g., basicFirewallG11)
 
@@ -56,8 +56,8 @@ This exercise teaches how to:
 
 5. Click `Create and Buy`
 
-!!! Note
-    You'll receive an E-Mail containing your server's IP and root password. You may reset root's password in the GUI's rescue tab.
+    !!! Note
+        You'll receive an E-Mail containing your server's IP and root password. You may reset root's password in the GUI's rescue tab.
 
 ### Accessing Server via SSH
 
@@ -67,8 +67,8 @@ This exercise teaches how to:
 ssh root@<your-server-ip>
 ```
 
-!!! Note
-    You can copy the IP address from the Hetzner Console.
+    !!! Note
+        You can copy the IP address from the Hetzner Console.
 
 2. On the first connection you'll see a fingerprint prompt:
 
@@ -83,11 +83,11 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 3. Answer `yes` in the console to trust the server
 
-!!! Note
-    This will save the fingerprint to `~/.ssh/known_hosts` for future connections. 
+    !!! Note
+        This will save the fingerprint to `~/.ssh/known_hosts` for future connections. 
 
-!!! Important 
-    This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
+    !!! Important 
+        This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
 
 4. After confirming the fingerprint, change the root password in the console:
 
@@ -107,8 +107,8 @@ Hetzner offers a way to access the server over a built-in console inside the web
 2. Click the terminal icon `>_`
 3. Log in with the credentials you received in an email
 
-!!! Warning
-    Due to keymapping issues you may need to change your keyboard layout to type the correct characters inside the built-in console.
+    !!! Warning
+        Due to keymapping issues you may need to change your keyboard layout to type the correct characters inside the built-in console.
 
 ## Related Links
 
