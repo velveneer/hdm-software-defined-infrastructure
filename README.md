@@ -18,15 +18,9 @@ The purpose of this repository is to provide a reproducible learning environment
 
 [GitLab Hosted Documentation](https://sdi-documentation-g11-jr125-153490.pages.mi.hdm-stuttgart.de/)
 
-!!! Note
-    Open the side panel menu to quickly navigate between the exercises.
+Open the side panel menu to quickly navigate between the exercises. The documentation supports a search function to quickly search for specific words.
 
-    The documentation supports a search function to quickly search for specific words.
-
-!!! Info 
-    The provided documentation is a MkDocs Collection run on the GitLab Page CI/CD pipeline. 
-
-    If you want to run it locally on your machine follow the instructions down below. 
+The provided documentation is a MkDocs Collection run on the GitLab Page CI/CD pipeline. If you want to run it locally on your machine follow the instructions down below. 
 
 ## Project Structure 
 
@@ -72,10 +66,9 @@ To kill the server in your Hetzner cloud run:
 terraform destroy
 ```
 
-!!! Warning
-    If you modefied the source code after deploying the server it can happen, that you need to fix mismatches first.
+If you modefied the source code after deploying the server it can happen, that you need to fix mismatches first.
 
-    Alternative you can always kill the server over the Hetzner GUI.
+Alternative you can always kill the server over the Hetzner GUI.
 
 ### Running MkDocs Locally
 
