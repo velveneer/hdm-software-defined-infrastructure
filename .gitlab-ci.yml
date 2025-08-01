@@ -18,7 +18,7 @@ before_script:
 build-docs:
   stage: build
   script:
-    - mkdocs build --strict --verbose
+    - mkdocs build --strict
   artifacts:
     paths:
       - site
