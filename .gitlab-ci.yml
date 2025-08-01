@@ -18,7 +18,7 @@ before_script:
 build-docs:
   stage: build
   script:
-    - mkdocs build --strict --verbose
+    - mkdocs build --strict
   artifacts:
     paths:
       - site
@@ -30,9 +30,10 @@ build-docs:
 pages:
   stage: deploy
   script:
-    - mkdocs build --strict --verbose
+    - mkdocs build --site-dir public
   artifacts:
     paths:
-    - public
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      - public
+  only:
+    - main
+
