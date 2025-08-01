@@ -36,7 +36,7 @@ This exercise teaches how to:
         !!! Warning
             Leave the two inbound rules port 22 and ICMP untouched. Removing port 22 access will lock you out of your server.
 
-   Name the firewall (e.g., basicFirewallG11)
+            Name the firewall (e.g., basicFirewallG11)
 
 4. Click Create Firewall
 
@@ -69,8 +69,8 @@ This exercise teaches how to:
     ssh root@<your-server-ip>
     ```
 
-    !!! Note
-        You can copy the IP address from the Hetzner Console.
+        !!! Note
+            You can copy the IP address from the Hetzner Console.
 
 2. On the first connection you'll see a fingerprint prompt:
 
@@ -88,8 +88,8 @@ This exercise teaches how to:
     !!! Note
         This will save the fingerprint to `~/.ssh/known_hosts` for future connections. 
 
-    !!! Important 
-        This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
+        !!! Important 
+            This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
 
 4. After confirming the fingerprint, change the root password in the console:
 
