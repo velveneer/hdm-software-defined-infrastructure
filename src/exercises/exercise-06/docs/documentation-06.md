@@ -10,94 +10,93 @@ In many infrastructures, some systems are located in restricted networks and can
 
 1. On your local workstation, enable agent forwarding for the intermediate host (Host A).
 
-Edit `~/.ssh/config`:
+    Edit `~/.ssh/config`:
 
-```text
-Host hostA
-    HostName <hostA-address>
-    User root
-    ForwardAgent yes
+    ```text
+    Host hostA
+        HostName <hostA-address>
+        User root
+        ForwardAgent yes
 
-Host hostB
-    HostName <hostB-address>
-    User root
+    Host hostB
+        HostName <hostB-address>
+        User root
+    ```
 
-```
-
-!!! Info
-    This ensures your SSH agent is forwarded when connecting to Host A.
+    !!! Info
+        This ensures your SSH agent is forwarded when connecting to Host A.
 
 2. Before connecting, start the SSH agent and load your private key:
 
-```bash
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
-```
+    ```bash
+    eval "$(ssh-agent -s)"
+    ssh-add ~/.ssh/id_ed25519
+    ```
 
-!!! Note
-    You only enter the passphrase once.
+    !!! Note
+        You only enter the passphrase once.
 
 ### Using Host Hopping
 
 1. Connect to Host A
 
-From your local machine:
+    From your local machine:
 
-```bash
-ssh hostA
-```
+    ```bash
+    ssh hostA
+    ```
 
-!!! Info
-    You are now inside Host A while your local SSH agent is available to it.
+    !!! Info
+        You are now inside Host A while your local SSH agent is available to it.
 
 2. Connecting from Host A to Host B
 
-From within Host A:
+    From within Host A:
 
-```bash
-ssh hostB
-```
+    ```bash
+    ssh hostB
+    ```
 
-!!! Info
-    This works even though Host B doesn’t have your private key, because the authentication is forwarded from your local workstation.
+    !!! Info
+        This works even though Host B doesn’t have your private key, because the authentication is forwarded from your local workstation.
 
 3. Closing all connections:
 
-Exit Host B and then Host A:
+    Exit Host B and then Host A:
 
-```bash
-exit
-exit
-```
+    ```bash
+    exit
+    exit
+    ```
 
 4. Direct Login to Host B
 
-Try to connect directly from your workstation to Host B:
+    Try to connect directly from your workstation to Host B:
 
-```bash
-ssh hostB
-```
+    ```bash
+    ssh hostB
+    ```
 
-!!! Warning
-    This fails with: `Permission denied (publickey).` Host B only allows access through Host A.
+    !!! Warning
+        This fails with: `Permission denied (publickey).` Host B only allows access through Host A.
 
 5. Reverse Hop from B to A:
 
-If you log in to Host B (through Host A) and attempt to connect back to Host A:
-
-```bash
-hostA
-```
-
-!!! Fail
-    You will again see:
+    If you log in to Host B (through Host A) and attempt to connect back to Host A:
 
     ```bash
-    Permission denied (publickey).
+    hostA
     ```
 
-!!! Info 
-    This demonstrates that agent forwarding is one-directional. It allows the initial remote host to use your local agent, but doesn’t cascade to subsequent reverse connections.
+    !!! Fail
+        You will again see:
+
+        ```bash
+        Permission denied (publickey).
+        ```
+
+    !!! Info 
+        This demonstrates that agent forwarding is one-directional. It allows the initial remote host to use your local agent, but doesn’t cascade to subsequent reverse connections.
 
 ## Related Links
 

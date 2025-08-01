@@ -112,29 +112,31 @@ systemctl status nginx
 
 1. On the server run:
 
-```bash
-wget -O - http://<your-server-ip>
-```
+    ```bash
+    wget -O - http://<your-server-ip>
+    ```
 
-!!! Note
-    You should see the NGINX welcome page HTML returned.
+    !!! Note
+        You should see the NGINX welcome page HTML returned.
 
 2. Open `http://<your-server-ip>` in your local machine browser
 
-!!! Note
-    This should fail because port 80 is still blocked by the firewall
+    !!! Note
+        This should fail because port 80 is still blocked by the firewall
 
 ### Allowing HTTP Access
 
 1. In the Hetzner Cloud Console go to `Firewalls`
 2. Edit your created rule and add a new inbound rule:
-   - `Protocol`: TCP
-   - `Port`: 80
-   - `Action`: Allow
+   
+      - `Protocol`: TCP
+      - `Port`: 80
+      - `Action`: Allow
+  
 3. Retry to visit the site in your browser from your local machine.
 
-!!! Note
-    Now the NGINX welcome page should load successfully.
+    !!! Note
+        Now the NGINX welcome page should load successfully.
 
 ## Related Links
 

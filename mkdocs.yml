@@ -47,6 +47,4 @@ nav:
   - 21 Creating A Fixed Number Of Servers: exercises/exercise-21/docs/documentation-21.md
   - 22 Creating A Web Certificate: exercises/exercise-22/docs/documentation-22.md
   - 23 Testing Your Web Certificate: exercises/exercise-23/docs/documentation-23.md
-  - Exercise 24: exercises/exercise-24/docs/documentation-24.md
-  - Exercise 25: exercises/exercise-25/docs/documentation-25.md
-  - Exercise 26: exercises/exercise-26/docs/documentation-26.md
+  - 24 Combining Certificate Generation And Server Creation: exercises/exercise-24/docs/documentation-24.md

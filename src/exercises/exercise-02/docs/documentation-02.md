@@ -40,7 +40,7 @@ Host key for <your-server-ip> has changed and you have requested strict checking
 
 ### What does that mean and why does it happen?
 
-SSH saves server host keys in ~/.ssh/known_hosts. When connecting again, it compares the saved fingerprint with the server’s current fingerprint. If the key differs (because the VM is new), SSH assumes a potential MITM attack and blocks the connection. This behavior is by design to protect against impersonation attacks.
+SSH saves server host keys in `~/.ssh/known_hosts`. When connecting again, it compares the saved fingerprint with the server’s current fingerprint. If the key differs (because the VM is new), SSH assumes a potential MITM attack and blocks the connection. This behavior is by design to protect against impersonation attacks.
 
 ### How to fix the Host Key Conflict
 

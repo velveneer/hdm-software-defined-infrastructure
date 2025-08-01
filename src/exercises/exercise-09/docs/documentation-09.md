@@ -10,86 +10,86 @@ Searching through the entire file system with tools like find can be slow becaus
 
 1. Update your packages and install `plocate`:
 
-```bash
-apt update
-apt install plocate
-```
+    ```bash
+    apt update
+    apt install plocate
+    ```
 
 2. Build the initial file index:    
 
-```bash
-updatedb
-```
+    ```bash
+    updatedb
+    ```
 
-!!! Info
-    This creates the file index and builds a database at `/var/lib/plocate/plocate.db`
+    !!! Info
+        This creates the file index and builds a database at `/var/lib/plocate/plocate.db`
 
-!!! Warning
-    `locate` returns stale until this command is run
+    !!! Warning
+        `locate` returns stale until this command is run
 
 ### Using File Index
 
 1. Search for an existing files:
 
-```bash
-locate aptitude
-```
+    ```bash
+    locate aptitude
+    ```
 
-!!! Note 
-    You should see results from already indexed files.
+    !!! Note 
+        You should see results from already indexed files.
 
 2. Creating a new file:
 
-```bash
-touch ~/mylocaltest.txt
-```
+    ```bash
+    touch ~/mylocaltest.txt
+    ```
 
 3. Search without updating the index:
 
-```bash
-locate localtest
-```
+    ```bash
+    locate localtest
+    ```
 
-!!! Note 
-    You will see no result, because the index doesn’t know about this new file yet.
+    !!! Note 
+        You will see no result, because the index doesn’t know about this new file yet.
 
 4. Update the index:
 
-```bash
-updatedb
-locate localtest
-```
+    ```bash
+    updatedb
+    locate localtest
+    ```
 
-!!! Note
-    Now you should see: `/home/<username>/mylocaltest.txt`
+    !!! Note
+        Now you should see: `/home/<username>/mylocaltest.txt`
 
-!!! Warning
-    Some files get excluded by the index.
+    !!! Warning
+        Some files get excluded by the index.
 
 5. Delete the file:
 
-```bash
-rm ~/mylocaltest.txt
-```
+    ```bash
+    rm ~/mylocaltest.txt
+    ```
 
 6. Search without updating the index:
 
-```bash
-locate localtest
-```
+    ```bash
+    locate localtest
+    ```
 
-!!! Note 
-    You will still see the file listed because the index still contains its old entry.
+    !!! Note 
+        You will still see the file listed because the index still contains its old entry.
 
 7. Rebuild the index and search again:
 
-```bash
-updatedb
-locate localtest
-```
+    ```bash
+    updatedb
+    locate localtest
+    ```
 
-!!! Note 
-    This time, there is no output, as the deleted file has been removed from the index.
+    !!! Note 
+        This time, there is no output, as the deleted file has been removed from the index.
 
 ## Related Links
 

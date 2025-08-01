@@ -13,19 +13,19 @@ When you need temporary access to an internal service (like a web server running
 
 2. Install and start Nginx:
 
-```bash
-apt install Nginx -y
-systemctl status Nginx
-```
+    ```bash
+    apt install Nginx -y
+    systemctl status Nginx
+    ```
 
 3. Verify that the webserver works by visiting
 
-```bash
-http://<your-server-ip>
-```
+    ```bash
+    http://<your-server-ip>
+    ```
 
-!!! Note
-    You should see the Nginx welcome page.
+    !!! Note
+        You should see the Nginx welcome page.
 
 ### SSH Only Firewall
 
@@ -39,44 +39,44 @@ In the Hetzner Cloud Console:
 
 3. Remove HTTP (Port 80) access
 
-!!! Warning
-    Tunnel effect doesn't work if Port 80 rule was not removed
+    !!! Warning
+        Tunnel effect doesn't work if Port 80 rule was not removed
 
-Test that HTTP is now bloacked:
+    Test that HTTP is now bloacked:
 
-```bash
-curl http://<server-ip>
-```
+    ```bash
+    curl http://<server-ip>
+    ```
 
-!!! Note
-    Expected Output: `curl: (7) Failed to connect to <server-ip> port 80: Connection refused`
+    !!! Note
+        Expected Output: `curl: (7) Failed to connect to <server-ip> port 80: Connection refused`
 
 ### Forward Remote Port to Local Port
 
 1. Use SSH port forwarding from your local machine:
 
-```bash
-ssh -L 2000:localhost:80 root@<your-server-ip>
-```
+    ```bash
+    ssh -L 2000:localhost:80 root@<your-server-ip>
+    ```
 
-!!! Note 
-    `2000` -> local port on your workstation
+    !!! Note 
+        `2000` -> local port on your workstation
 
-!!! Note 
-    `localhost:80` -> port 80 on the remote server (from its own perspective)
+    !!! Note 
+        `localhost:80` -> port 80 on the remote server (from its own perspective)
 
 2. Keep this SSH session running while testing.
 
 ### Accessing Nginx
 
-Opem a browser in your local machine and navigate to:
+    Open a browser in your local machine and navigate to:
 
-```url
-http://localhost:2000
-```
+    ```url
+    http://localhost:2000
+    ```
 
-!!! Info
-    Even though port 80 is blocked externally, you now see the Nginx welcome page via the secure SSH tunnel.
+    !!! Info
+        Even though port 80 is blocked externally, you now see the Nginx welcome page via the secure SSH tunnel.
 
 ## Related Links
 

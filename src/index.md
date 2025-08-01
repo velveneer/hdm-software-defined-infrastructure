@@ -11,12 +11,6 @@ If you want to take a look at the source code checkout the
 After Exercise 10 all exercises come with implementations for configuration files, scripts, and infrastructure-as-code artifacts.
 
 The purpose of this repository is to provide a reproducible learning environment and an easily navigable documentation platform.
-`
-The MkDocs documentation for this repository is hosted under :
-
-[GitHub hosted documentation](https://velveneer.github.io/SDI-Final/)
-
-If you want to run it locally on your machine follow the instructions from the `README.md` in the Github repository.
 
 You should be able to successully execute every source code from exercise 10 - exercise 26 if you have the following requirements setup:
 
@@ -27,7 +21,8 @@ You should be able to successully execute every source code from exercise 10 - e
 5. All old servers are killed before running a new one.
 
 The purpose of this repository is to provide a reproducible learning environment and an easily navigable documentation platform.
-`The MkDocs documentation for this repository is hosted under :
+
+The MkDocs documentation for this repository is hosted under:
 
 [GitLab Hosted Documentation](https://sdi-documentation-g11-jr125-153490.pages.mi.hdm-stuttgart.de/)
 
@@ -65,9 +60,11 @@ The purpose of this repository is to provide a reproducible learning environment
 
 ### Clone This Repository
 
-`git clone https://gitlab.mi.hdm-stuttgart.de/jr125/sdi-documentation-g11-jr125.git`
+```bash
+git clone https://gitlab.mi.hdm-stuttgart.de/jr125/sdi-documentation-g11-jr125.git
 
-`cd sdi-documentation-g11-jr125`
+cd sdi-documentation-g11-jr125
+```
 
 ### Using Source Code 
 
@@ -98,7 +95,7 @@ With the following steps you can run the MkDocs locally.
 
 Ensure Python and pip are installed on your system:
 
-```
+```bash
 python3 --version
 pip3 --version
 ```
@@ -109,14 +106,16 @@ If Python is not installed on your machine follow the official instructions for 
 
 I use MkDocs for a GUI interface to read the documentation for this project. Use these commands to install it:
 
-```
+```bash
 pipx install mkdocs
 pipx inject mkdocs mkdocs-material mkdocs-awesome-pages-plugin
 ```
 
 #### Serve Documentation Locally
 
-`mkdocs serve`
+```bash
+mkdocs serve
+```
 
 The documentation will be available at:
 

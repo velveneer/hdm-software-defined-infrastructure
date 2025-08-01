@@ -5,6 +5,7 @@
 Infrastructure as Code (IaC) tools like **Terraform** enable declarative management of cloud resources. Instead of manually provisioning servers via a graphical interface, Terraform allows you to define your infrastructure in version-controlled configuration files. These configurations can be applied repeatedly and modified incrementally, ensuring predictable and reproducible deployments.
 
 For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-based server. The workflow covers:
+
 - Creating a minimal configuration
 - Securing SSH access using firewall rules
 - Switching from insecure password-based login to key-based authentication
@@ -12,7 +13,7 @@ For this exercise, the **Hetzner Cloud Provider** is used to create a Debian-bas
 - Adding Terraform outputs to display server-specific data (IP address, datacenter)
 
 !!! Note
-    Hetzner sends an email containing login credentials (IP + root password) if no SSH key is provided when creating a server. This is a fallback security measure. Using SSH keys avoids password-based login entirely and is the recommended best practice.
+      Hetzner sends an email containing login credentials (IP + root password) if no SSH key is provided when creating a server. This is a fallback security measure. Using SSH keys avoids password-based login entirely and is the recommended best practice.
 
 ## Solution 
 
@@ -61,7 +62,7 @@ api_token_hetzner = "hetzner_api_token"
 loginUser_name = "your_email"
 ```
 
-3. Create `variables.tf` containing:
+2. Create `variables.tf` containing:
 
 ```terraform
 variable "api_token_hetzner" {
@@ -75,7 +76,7 @@ variable "loginUser_name" {
 }
 ```
 
-4. Create `providers.tf` containing:
+3. Create `providers.tf` containing:
 
 ```terraform
 terraform {
@@ -92,7 +93,7 @@ provider "hcloud" {
 }
 ```
 
-3. Add `secrets.auto.tfvars` to `.gitignore`:
+4. Add `secrets.auto.tfvars` to `.gitignore`:
 
 ```bash
 echo "secrets.auto.tfvars" >> .gitignore
@@ -105,7 +106,7 @@ echo "secrets.auto.tfvars" >> .gitignore
 
 1. Generate an SSH key (if not existing):
 
-```bash
+```
 ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
@@ -154,7 +155,7 @@ terraform apply
 ```
 
 6. Test SSH login:
-   
+  
 ```bash
 ssh root@<your-server_ip>
 ```
@@ -179,7 +180,7 @@ output "web_datacenter" {
 ```
 
 2. Re-apply configuration:
-   
+  
 ```bash
 terraform apply
 terraform output

@@ -7,7 +7,7 @@ It includes:
 
 - `Source Code`: After Exercise 10 all exercises come with implementations for configuration files, scripts, and infrastructure-as-code artifacts.
 
-You should be able to successully execute every source code from exercise 10 - exercise 26 if you have the following requirements setup:
+You should be able to successully execute every source code from exercise 10 - exercise 24 if you have the following requirements setup:
 
 1. Terraform is installed on your machine 
 2. You have generated and stored a public and private key with the ED25519 algorithm to your `~/.ssh` directory.
@@ -16,11 +16,12 @@ You should be able to successully execute every source code from exercise 10 - e
 5. All old servers are killed before running a new one.
 
 The purpose of this repository is to provide a reproducible learning environment and an easily navigable documentation platform.
-`The MkDocs documentation for this repository is hosted under :
+The MkDocs documentation for this repository is hosted under:
 
 [GitLab Hosted Documentation](https://sdi-documentation-g11-jr125-153490.pages.mi.hdm-stuttgart.de/)
 
-Open the side panel menu to quickly navigate between the exercises. The documentation supports a search function to quickly search for specific words.
+!!! note
+    Open the side panel menu to quickly navigate between the exercises. The documentation supports a search function to quickly search for specific words.
 
 The provided documentation is a MkDocs Collection run on the GitLab Page CI/CD pipeline. If you want to run it locally on your machine follow the instructions down below. 
 
@@ -48,9 +49,11 @@ The provided documentation is a MkDocs Collection run on the GitLab Page CI/CD p
 
 ### Clone This Repository
 
-`git clone https://gitlab.mi.hdm-stuttgart.de/jr125/sdi-documentation-g11-jr125.git`
+```bash
+git clone https://gitlab.mi.hdm-stuttgart.de/jr125/sdi-documentation-g11-jr125.git
 
-`cd sdi-documentation-g11-jr125`
+cd sdi-documentation-g11-jr125
+```
 
 ### Using Source Code 
 
@@ -80,7 +83,7 @@ With the following steps you can run the MkDocs locally.
 
 Ensure Python and pip are installed on your system:
 
-```
+```bash
 python3 --version
 pip3 --version
 ```
@@ -91,14 +94,16 @@ If Python is not installed on your machine follow the official instructions for 
 
 I use MkDocs for a GUI interface to read the documentation for this project. Use these commands to install it:
 
-```
+```bash
 pipx install mkdocs
 pipx inject mkdocs mkdocs-material mkdocs-awesome-pages-plugin
 ```
 
 #### Serve Documentation Locally
 
-`mkdocs serve`
+```bash
+mkdocs serve
+```
 
 The documentation will be available at:
 

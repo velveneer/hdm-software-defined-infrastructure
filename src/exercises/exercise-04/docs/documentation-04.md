@@ -27,34 +27,34 @@ Agent pid 5678
 
 1. Load your private key into the agent:
 
-```bash
-ssh-add ~/.ssh/id_ed25519
-```
+    ```bash
+    ssh-add ~/.ssh/id_ed25519
+    ```
 
 2. If the key is protected by a passphrase, you will be prompted once:
 
-```bash
-Enter passphrase for /home/user/.ssh/id_ed25519:
-Identity added: /home/user/.ssh/id_ed25519
-```
+    ```bash
+    Enter passphrase for /home/user/.ssh/id_ed25519:
+    Identity added: /home/user/.ssh/id_ed25519
+    ```
 
-!!! Info
-    After this, the agent keeps the unlocked key available for the rest of your session.
+    !!! Info
+        After this, the agent keeps the unlocked key available for the rest of your session.
 
 3. Confirm that the agent is active:
 
-```bash
-printenv | grep SSH_AUTH_SOCK
-```
+    ```bash
+    printenv | grep SSH_AUTH_SOCK
+    ```
 
-!!! Note
-    Expected Output: `SSH_AUTH_SOCK=/run/user/1000/keyring/ssh`
+    !!! Note
+        Expected Output: `SSH_AUTH_SOCK=/run/user/1000/keyring/ssh`
 
-!!! Warning
-    The agent must be started for every new shell session unless automated.
+    !!! Warning
+        The agent must be started for every new shell session unless automated.
 
-!!! Warning
-    Forgetting to run `ssh-add` will still prompt for the passphrase.
+    !!! Warning
+        Forgetting to run `ssh-add` will still prompt for the passphrase.
 
 ## Related Links
 

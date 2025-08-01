@@ -21,7 +21,7 @@ Create a `main.tf`, `outputs.tf`, `variables.tf`, `network.tf`,`providers.tf` an
 ### Preparing the user_data script
 
 1. Create a file `myinit.sh` with the following content:
-   
+  
 ```bash
 #!/bin/bash
 set -e
@@ -30,7 +30,7 @@ set -e
 !!! Failure
     - Make sure to use the correct syntax and formatting
 
-1. Update package index and upgrade existing packages:
+2. Update package index and upgrade existing packages:
 
 ```bash
 apt update && apt -y upgrade

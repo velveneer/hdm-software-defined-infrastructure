@@ -77,3 +77,5 @@ coverage/
 
 # Ignore dependency directories
 bower_components/
+
+site/

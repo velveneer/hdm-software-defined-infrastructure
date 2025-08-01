@@ -65,16 +65,16 @@ This exercise teaches how to:
 
 1. Conntect to the server via a terminal with ssh:
 
-    ```bash
+    ```
     ssh root@<your-server-ip>
     ```
 
-        !!! Note
-            You can copy the IP address from the Hetzner Console.
+    !!! Note
+         You can copy the IP address from the Hetzner Console.
 
 2. On the first connection you'll see a fingerprint prompt:
 
-    ```bash
+    ```
     ssh root@95.216.187.60
     The authenticity of host '95.216.187.60 (95.216.187.60)' can't be established.
     ED25519 key fingerprint is SHA256:vpV7B+l9RLQ+SwTMqtkk7YbICBhyhi2OP780+WVEFMY.
@@ -87,12 +87,12 @@ This exercise teaches how to:
     !!! Note
         This will save the fingerprint to `~/.ssh/known_hosts` for future connections. 
 
-        !!! Important 
-            This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
+    !!! Important 
+        This prevents man-in-the-middle attacks by ensuring you connect to the correct server.
 
 4. After confirming the fingerprint, change the root password in the console:
 
-    ```bash
+    ```
     Changing password for root:
     Current password:
     New password:
