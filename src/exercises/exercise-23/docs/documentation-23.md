@@ -2,7 +2,7 @@
 
 ## Technical Background
 
-After creating a wildcard web certificate in [22 Creating A Web Certificate](../../exercise22/exercise22.md), this exercise focuses on installing and testing it on a web server (Nginx) with HTTPS enabled.  
+After creating a wildcard web certificate in [22 Creating A Web Certificate](../../exercise-22/docs/documentation-22.md), this exercise focuses on installing and testing it on a web server (Nginx) with HTTPS enabled.  
 The goal is to ensure:
 - The certificate is correctly installed on the web server.
 - All relevant DNS names (apex and subdomains) resolve to the server.
