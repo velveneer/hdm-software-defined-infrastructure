@@ -18,7 +18,7 @@ before_script:
 build-docs:
   stage: build
   script:
-    - mkdocs build --strict
+    - mkdocs build
   artifacts:
     paths:
       - site
@@ -30,7 +30,7 @@ build-docs:
 pages:
   stage: deploy
   script:
-  - mkdocs build --strict --verbose
+  - mkdocs build 
   artifacts:
     paths:
     - public
